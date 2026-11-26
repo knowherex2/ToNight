@@ -1,0 +1,171 @@
+/* ========================================================================= */
+/* TO NIGHT — LUXURY 18+ NIGHTLIFE STYLES */
+/* ========================================================================= */
+
+@layer base {
+  body {
+    background-color: #08080C;
+    color: #F1F5F9;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08080C;
+}
+::-webkit-scrollbar-thumb {
+  background: #232538;
+  border-radius: 9999px;
+  border: 2px solid #08080C;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B026FF;
+}
+
+/* Background Radial Glow */
+.bg-radial-gradient {
+  background: radial-gradient(circle at 50% 20%, rgba(176, 38, 255, 0.15) 0%, rgba(255, 0, 127, 0.08) 35%, rgba(0, 240, 255, 0.03) 70%, transparent 100%);
+}
+
+/* Noise overlay for cinematic grit */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* Neon Text Glow */
+.neon-glow-text {
+  text-shadow: 0 0 20px rgba(255, 0, 127, 0.6), 0 0 40px rgba(176, 38, 255, 0.4);
+}
+
+.neon-glow-cyan {
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.6), 0 0 40px rgba(0, 240, 255, 0.3);
+}
+
+.neon-glow-gold {
+  text-shadow: 0 0 20px rgba(255, 184, 0, 0.6), 0 0 40px rgba(255, 184, 0, 0.3);
+}
+
+/* 3D Perspective Card */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+#hologram-card {
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 184, 0, 0.2);
+}
+
+/* Laser Scanline Effect */
+.scanline-box::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #00F0FF, transparent);
+  animation: scanline 4s linear infinite;
+}
+
+/* Marquee Ticker Animation */
+@keyframes tickerMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-content {
+  display: inline-flex;
+  animation: tickerMove 30s linear infinite;
+}
+
+.ticker-content:hover {
+  animation-play-state: paused;
+}
+
+/* Animated Soundwave bars */
+.playing-bars span {
+  animation: bounceBars 0.6s ease-in-out infinite alternate;
+}
+
+.playing-bars span:nth-child(1) { animation-delay: 0.1s; }
+.playing-bars span:nth-child(2) { animation-delay: 0.25s; }
+.playing-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounceBars {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Interactive Card Hover Glows */
+.venue-card, .event-card, .service-card, .cocktail-card, .vip-tier-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.venue-card:hover, .event-card:hover, .service-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(19, 20, 31, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(35, 37, 56, 0.8);
+}
+
+/* Modal Smooth Zoom Animation */
+#ticket-modal.active, #age-gate-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#ticket-modal.active > div {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Blog Card Hover Transitions */
+.blog-card-item {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blog-card-item:hover {
+  transform: translateY(-6px);
+}
+
+/* Modal Smooth Zoom Animation for Blog Reader */
+#blog-reader-modal.flex {
+  display: flex !important;
+  animation: fadeInModal 0.25s ease-out forwards;
+}
+
+#blog-reader-modal > div {
+  animation: scaleUpModal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUpModal {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* QR Code styling */
+#qrcode-container img, #qrcode-container canvas {
+  margin: 0 auto;
+  border-radius: 8px;
+}
+

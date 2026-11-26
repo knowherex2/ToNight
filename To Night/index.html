@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TO NIGHT | 18+ Premium Nightlife & Ultra-Clubbing Experiences</title>
+  <meta name="description" content="Enter To Night — India's most exclusive 18+ nightlife entertainment brand. Experience world-class DJ events, high-energy clubbing, VIP table service, and late-night luxury across Delhi NCR, Mumbai, Goa, Bengaluru, and Pune.">
+  <meta name="keywords" content="To Night, nightlife, clubs, party, 18+ clubbing, Delhi nightlife, Mumbai clubs, Goa parties, Bengaluru techno, live DJs, VIP tables, bottle service">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Google Fonts: Syne, Plus Jakarta Sans, Outfit, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- QRCode.js for generating instant digital VIP passes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#08080C',
+              darker: '#0D0E15',
+              card: '#13141F',
+              border: '#232538',
+              neonPurple: '#B026FF',
+              neonPink: '#FF007F',
+              neonCyan: '#00F0FF',
+              neonGold: '#FFB800',
+              neonAcid: '#10FFA0',
+              accentGlow: 'rgba(176, 38, 255, 0.35)',
+            }
+          },
+          fontFamily: {
+            syne: ['Syne', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+            jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+            cinzel: ['Cinzel', 'serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow-pulse': 'glowPulse 3s ease-in-out infinite alternate',
+            'float': 'float 6s ease-in-out infinite',
+            'scanline': 'scanline 8s linear infinite',
+            'spin-slow': 'spin 20s linear infinite',
+          },
+          keyframes: {
+            glowPulse: {
+              '0%': { filter: 'drop-shadow(0 0 15px rgba(176, 38, 255, 0.4))' },
+              '100%': { filter: 'drop-shadow(0 0 35px rgba(255, 0, 127, 0.8))' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' }
+            },
+            scanline: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(1000%)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-brand-black text-slate-100 font-jakarta antialiased selection:bg-brand-neonPink selection:text-white overflow-x-hidden relative">
+
+  <!-- ========================================================================= -->
+  <!-- 1. MANDATORY 18+ AGE VERIFICATION GATE & SOUND PREFERENCE MODAL -->
+  <!-- ========================================================================= -->
+  <div id="age-gate-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-2xl transition-all duration-700">
+    <!-- Ambient Background Lighting -->
+    <div class="absolute w-[600px] h-[600px] rounded-full bg-brand-neonPurple/20 blur-[140px] pointer-events-none -top-20 -left-20 animate-pulse-slow"></div>
+    <div class="absolute w-[500px] h-[500px] rounded-full bg-brand-neonPink/20 blur-[130px] pointer-events-none -bottom-20 -right-20 animate-pulse-slow"></div>
+    
+    <div class="relative w-full max-w-xl mx-4 bg-brand-card/90 border border-brand-neonPurple/40 rounded-3xl p-8 sm:p-12 shadow-[0_0_60px_rgba(176,38,255,0.3)] text-center overflow-hidden">
+      <!-- Close / Dismiss Button -->
+      <button onclick="document.getElementById('age-gate-modal').style.display='none'; document.body.style.overflow='auto';" class="absolute top-4 right-4 p-2.5 rounded-xl bg-brand-darker text-slate-400 hover:text-white border border-brand-border transition-all" aria-label="Enter Directly">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Top Decorative Accent -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-1 bg-gradient-to-r from-brand-neonCyan via-brand-neonPink to-brand-neonPurple"></div>
+      
+      <!-- 18+ Badge -->
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-neonPink to-brand-neonPurple p-0.5 mb-6 shadow-lg shadow-brand-neonPink/40">
+        <div class="w-full h-full bg-brand-black rounded-2xl flex flex-col items-center justify-center">
+          <span class="font-syne font-black text-2xl text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink to-brand-neonCyan">18+</span>
+          <span class="text-[9px] tracking-widest text-slate-400 uppercase font-semibold">ADULT ONLY</span>
+        </div>
+      </div>
+
+      <h2 class="font-syne font-extrabold text-3xl sm:text-4xl text-white tracking-tight uppercase mb-3">
+        WELCOME TO <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan neon-glow-text">TO NIGHT</span>
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-normal">
+        India's premier high-energy nightlife & clubbing sanctuary. By entering, you confirm you are <strong class="text-white">18 years of age or older</strong> and agree to our luxury nightlife safety & entry protocols.
+      </p>
+
+      <!-- Audio Immersion Opt-in Toggle -->
+      <div class="bg-brand-darker/80 border border-brand-border rounded-2xl p-4 mb-8 flex items-center justify-between text-left">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-neonPurple/20 flex items-center justify-center text-brand-neonCyan">
+            <i data-lucide="volume-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-white uppercase tracking-wider">Audio Immersion Mode</div>
+            <div class="text-xs text-slate-400">Play atmospheric live DJ beats & sound effects</div>
+          </div>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="gate-audio-toggle" checked class="sr-only peer">
+          <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-brand-neonPink peer-checked:to-brand-neonPurple"></div>
+        </label>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button id="btn-enter-18" onclick="document.getElementById('age-gate-modal').style.display='none'; document.body.style.overflow='auto'; try{localStorage.setItem('tonight_18_verified','true');}catch(e){}" class="group relative px-8 py-4 rounded-xl bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan text-white font-syne font-bold tracking-wide uppercase shadow-lg shadow-brand-neonPink/40 hover:shadow-brand-neonPink/70 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+          <span>I am 18+ — Enter The Night</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+        <button id="btn-exit-underage" onclick="document.getElementById('age-gate-modal').style.display='none'; document.body.style.overflow='auto';" class="px-6 py-4 rounded-xl bg-brand-darker border border-brand-border text-slate-400 hover:text-white hover:border-slate-500 text-sm font-semibold transition-all">
+          Continue as Guest
+        </button>
+      </div>
+
+      <div class="mt-6 text-[11px] text-slate-500">
+        Strict physical government ID check (Aadhaar / Passport / DL) enforced at venue entry. Drink responsibly.
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Laser & Grain Effects -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-40 mix-blend-screen bg-radial-gradient"></div>
+  <div class="fixed inset-0 pointer-events-none z-0 noise-overlay opacity-25"></div>
+
+  <!-- ========================================================================= -->
+  <!-- 2. TOP VIP ANNOUNCEMENT TICKER -->
+  <!-- ========================================================================= -->
+  <div class="bg-gradient-to-r from-brand-neonPurple/90 via-brand-card to-brand-neonPink/90 border-b border-white/10 text-xs py-2 px-4 relative z-40 overflow-hidden">
+    <div class="ticker-wrapper flex items-center justify-between max-w-7xl mx-auto">
+      <div class="flex items-center gap-3 overflow-hidden whitespace-nowrap">
+        <span class="inline-flex items-center gap-1 bg-red-500/20 text-red-400 border border-red-500/30 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider animate-pulse">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> LIVE NOW
+        </span>
+        <div class="ticker-content flex items-center gap-8 text-slate-200 font-medium text-xs">
+          <span>🔥 <strong>DELHI:</strong> "CYBERPUNK SESSIONS" @ AEROCITY — Backstage Pass Almost Full</span>
+          <span>⚡ <strong>MUMBAI:</strong> "NEON ODYSSEY" @ LOWER PAREL — VIP Tables 90% Booked</span>
+          <span>🌴 <strong>GOA:</strong> "SOLACE SUNDOWNER TO SUNRISE" @ VAGATOR — Free Entry for Couples before 11 PM</span>
+          <span>🎧 <strong>BENGALURU:</strong> "UNDERGROUND VELVET" @ INDIRANAGAR — DJ Boris Brejcha Tribute Set</span>
+          <span>🍸 <strong>PUNE:</strong> "AFTER DARK SECRET ROOFTOP" @ KOREGAON PARK — Ladies Drink Free Till Midnight</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4 text-xs font-semibold shrink-0 text-slate-300">
+        <span class="flex items-center gap-1 text-brand-neonCyan">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Venues within 5–15 km
+        </span>
+        <span class="text-slate-600">|</span>
+        <span class="text-brand-neonGold font-semibold">VIP Concierge (Naveen): <a href="tel:6394775434" class="hover:text-white underline">6394775434</a> | <a href="https://wa.me/916394775434?text=Hi%20Naveen%2C%20I%20want%20to%20enquire%20about%20To%20Night%20VIP" target="_blank" rel="noopener" class="text-brand-neonAcid hover:text-white underline">WhatsApp</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 3. STICKY GLASSMORPHIC HEADER / NAVIGATION -->
+  <!-- ========================================================================= -->
+  <header id="main-header" class="sticky top-0 z-40 w-full backdrop-blur-xl bg-brand-black/85 border-b border-brand-border/60 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-neonPink via-brand-neonPurple to-brand-neonCyan p-[1.5px] shadow-lg shadow-brand-neonPurple/30 group-hover:shadow-brand-neonPink/60 transition-all duration-500">
+          <div class="w-full h-full bg-brand-black rounded-2xl flex items-center justify-center">
+            <span class="font-syne font-black text-xl text-white tracking-tighter group-hover:scale-110 transition-transform">TN</span>
+          </div>
+          <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-neonPink opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-brand-neonPink border-2 border-brand-black"></span>
+          </span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-syne font-black text-2xl tracking-wider text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-brand-neonPink group-hover:to-brand-neonCyan transition-all">TO NIGHT</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-black bg-brand-neonPurple/30 text-brand-neonCyan border border-brand-neonCyan/30">18+</span>
+          </div>
+          <span class="text-[9px] tracking-[0.25em] text-slate-400 font-semibold uppercase">Nightlife & Clubbing</span>
+        </div>
+      </a>
+
+      <!-- City Selector Dropdown (Delhi, Mumbai, Goa, Bengaluru, Pune) -->
+      <div class="hidden lg:flex items-center bg-brand-card/90 border border-brand-border rounded-full px-3 py-1.5 shadow-inner">
+        <i data-lucide="map-pin" class="w-4 h-4 text-brand-neonPink mr-2 animate-bounce"></i>
+        <span class="text-xs text-slate-400 mr-2 font-medium">City:</span>
+        <select id="global-city-selector" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer pr-2">
+          <option value="all" class="bg-brand-card text-white">✨ All India (5+ Cities)</option>
+          <option value="delhi" class="bg-brand-card text-white" selected>📍 Delhi NCR (Aerocity & HKV)</option>
+          <option value="mumbai" class="bg-brand-card text-white">📍 Mumbai (Lower Parel & Bandra)</option>
+          <option value="goa" class="bg-brand-card text-white">📍 Goa (Vagator & Anjuna)</option>
+          <option value="bengaluru" class="bg-brand-card text-white">📍 Bengaluru (Indiranagar & UB City)</option>
+          <option value="pune" class="bg-brand-card text-white">📍 Pune (Koregaon Park & Baner)</option>
+        </select>
+      </div>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden xl:flex items-center gap-7 text-sm font-semibold tracking-wide">
+        <a href="#experiences" class="text-slate-300 hover:text-brand-neonCyan transition-colors">Experiences</a>
+        <a href="#events" class="text-slate-300 hover:text-brand-neonPink transition-colors flex items-center gap-1.5">
+          <span>Events & DJs</span>
+          <span class="w-2 h-2 rounded-full bg-brand-neonPink animate-ping"></span>
+        </a>
+        <a href="#vip-tables" class="text-slate-300 hover:text-brand-neonGold transition-colors">VIP Tables</a>
+        <a href="#night-services" class="text-slate-300 hover:text-brand-neonCyan transition-colors">Night Services</a>
+        <a href="#mixology" class="text-slate-300 hover:text-brand-neonAcid transition-colors">Cocktails & Lounge</a>
+        <a href="#black-card" class="text-slate-300 hover:text-brand-neonGold transition-colors">Black Card</a>
+        <a href="#atmosphere-gallery" class="text-slate-300 hover:text-brand-neonPurple transition-colors">Gallery</a>
+        <a href="#blogs" class="text-slate-300 hover:text-brand-neonCyan transition-colors flex items-center gap-1.5"><span>Blogs & Journal</span><span class="w-2 h-2 rounded-full bg-brand-neonCyan animate-ping"></span></a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Live DJ Audio Player Mini Control -->
+        <div class="relative">
+          <button id="nav-audio-btn" title="Toggle Live DJ Audio Beats" class="p-2.5 rounded-xl bg-brand-darker border border-brand-border text-slate-300 hover:text-brand-neonCyan hover:border-brand-neonCyan/50 transition-all flex items-center gap-2 group">
+            <div class="flex items-end gap-0.5 h-4 w-4 justify-center" id="nav-sound-bars">
+              <span class="w-0.5 h-2 bg-brand-neonPink rounded-full transition-all"></span>
+              <span class="w-0.5 h-3.5 bg-brand-neonPurple rounded-full transition-all"></span>
+              <span class="w-0.5 h-1.5 bg-brand-neonCyan rounded-full transition-all"></span>
+            </div>
+            <span class="hidden sm:inline text-xs font-bold font-syne text-slate-300 group-hover:text-white" id="nav-audio-label">LIVE DJ BEAT</span>
+          </button>
+        </div>
+
+        <!-- Reserve Table / Guestlist CTA Button -->
+        <a href="#vip-tables" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan text-white font-syne font-bold text-xs uppercase tracking-wider shadow-md shadow-brand-neonPink/30 hover:shadow-brand-neonPink/60 hover:scale-105 active:scale-95 transition-all">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Book VIP Table</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-xl bg-brand-darker border border-brand-border text-slate-300 hover:text-white">
+          <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Nav Menu -->
+    <div id="mobile-nav-drawer" class="xl:hidden hidden bg-brand-card/95 border-b border-brand-border px-6 py-6 transition-all">
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Select Active City</label>
+        <select id="mobile-city-selector" class="w-full bg-brand-darker border border-brand-border rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-brand-neonPink">
+          <option value="all">✨ All India (5+ Cities)</option>
+          <option value="delhi" selected>📍 Delhi NCR (Aerocity & HKV)</option>
+          <option value="mumbai">📍 Mumbai (Lower Parel & Bandra)</option>
+          <option value="goa">📍 Goa (Vagator & Anjuna)</option>
+          <option value="bengaluru">📍 Bengaluru (Indiranagar & UB City)</option>
+          <option value="pune">📍 Pune (Koregaon Park & Baner)</option>
+        </select>
+      </div>
+
+      <nav class="flex flex-col gap-4 text-base font-semibold border-t border-brand-border/60 pt-4">
+        <a href="#experiences" class="mobile-nav-link text-slate-200 hover:text-brand-neonCyan flex items-center justify-between py-1">
+          <span>The Experience</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#events" class="mobile-nav-link text-slate-200 hover:text-brand-neonPink flex items-center justify-between py-1">
+          <span class="flex items-center gap-2">Events & DJ Lineups <span class="bg-brand-neonPink text-white text-[10px] px-2 py-0.5 rounded-full">Tonight</span></span> 
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#vip-tables" class="mobile-nav-link text-slate-200 hover:text-brand-neonGold flex items-center justify-between py-1">
+          <span>VIP Tables & Bottle Service</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#night-services" class="mobile-nav-link text-slate-200 hover:text-brand-neonCyan flex items-center justify-between py-1">
+          <span>Night Services & Concierge</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#mixology" class="mobile-nav-link text-slate-200 hover:text-brand-neonAcid flex items-center justify-between py-1">
+          <span>Cocktail Lounge & Food</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#black-card" class="mobile-nav-link text-slate-200 hover:text-brand-neonGold flex items-center justify-between py-1">
+          <span>VIP Black Card Membership</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#blogs" class="mobile-nav-link text-slate-200 hover:text-brand-neonCyan flex items-center justify-between py-1">
+          <span class="flex items-center gap-2">Nightlife Blogs & Guides <span class="bg-brand-neonCyan/20 text-brand-neonCyan text-[10px] px-2 py-0.5 rounded-full border border-brand-neonCyan/30">New</span></span> 
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#atmosphere-gallery" class="mobile-nav-link text-slate-200 hover:text-brand-neonPurple flex items-center justify-between py-1">
+          <span>Aftermovie & Photo Gallery</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+      </nav>
+
+      <div class="mt-6 pt-4 border-t border-brand-border/60 flex flex-col gap-3">
+        <a href="#vip-tables" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan text-white text-center font-syne font-bold text-sm uppercase tracking-wider shadow-lg shadow-brand-neonPink/30">
+          Book VIP Table / RSVP Pass
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 4. HERO SECTION WITH INTERACTIVE 3D/CANVAS LASER & SOUNDWAVE VISUALIZER -->
+  <!-- ========================================================================= -->
+  <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-8 pb-20">
+    <!-- Interactive Canvas Visualizer Background -->
+    <canvas id="hero-audio-canvas" class="absolute inset-0 w-full h-full z-0 opacity-45 pointer-events-none"></canvas>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="absolute w-[650px] h-[650px] rounded-full bg-brand-neonPurple/25 blur-[160px] pointer-events-none -top-24 left-1/4 animate-pulse-slow"></div>
+    <div class="absolute w-[550px] h-[550px] rounded-full bg-brand-neonPink/20 blur-[150px] pointer-events-none top-1/3 -right-20 animate-pulse-slow"></div>
+    <div class="absolute w-[450px] h-[450px] rounded-full bg-brand-neonCyan/15 blur-[140px] pointer-events-none bottom-10 left-10 animate-pulse-slow"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      
+      <!-- Top Badge / Realtime Status -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-card/90 border border-brand-neonPurple/50 shadow-[0_0_25px_rgba(176,38,255,0.25)] mb-8 backdrop-blur-md animate-float">
+        <span class="w-2.5 h-2.5 rounded-full bg-brand-neonAcid animate-ping"></span>
+        <span class="text-xs sm:text-sm font-syne font-bold tracking-wider text-slate-200 uppercase">
+          INDIA’S MOST EXCLUSIVE 18+ NIGHTLIFE SANCTUARY
+        </span>
+        <span class="bg-gradient-to-r from-brand-neonPink to-brand-neonCyan text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
+          SELLING FAST
+        </span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-syne font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight uppercase leading-[0.95] mb-6">
+        AFTER DARK, <br class="hidden sm:inline">
+        WE OWN <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan neon-glow-text">TO NIGHT</span>.
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="max-w-3xl mx-auto text-base sm:text-xl text-slate-300 font-normal leading-relaxed mb-10">
+        Transcending ordinary clubs into sensory temple experiences. Immersive acoustics, international headliners, ultra-VIP bottle service, and midnight luxury curated for the bold.
+      </p>
+
+      <!-- Quick City Selector Filter Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 max-w-2xl mx-auto">
+        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider mr-1">Experience In:</span>
+        <button data-city="delhi" class="hero-city-pill active px-4 py-1.5 rounded-full text-xs font-bold tracking-wide border border-brand-neonPurple bg-brand-neonPurple/20 text-white hover:bg-brand-neonPurple/40 transition-all">
+          📍 Delhi NCR
+        </button>
+        <button data-city="mumbai" class="hero-city-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wide border border-brand-border bg-brand-darker text-slate-300 hover:border-brand-neonPink hover:text-white transition-all">
+          📍 Mumbai
+        </button>
+        <button data-city="goa" class="hero-city-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wide border border-brand-border bg-brand-darker text-slate-300 hover:border-brand-neonCyan hover:text-white transition-all">
+          🌴 Goa
+        </button>
+        <button data-city="bengaluru" class="hero-city-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wide border border-brand-border bg-brand-darker text-slate-300 hover:border-brand-neonGold hover:text-white transition-all">
+          📍 Bengaluru
+        </button>
+        <button data-city="pune" class="hero-city-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wide border border-brand-border bg-brand-darker text-slate-300 hover:border-brand-neonAcid hover:text-white transition-all">
+          📍 Pune
+        </button>
+      </div>
+
+      <!-- Primary Action CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="#events" class="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan text-white font-syne font-extrabold text-sm uppercase tracking-widest shadow-xl shadow-brand-neonPink/40 hover:shadow-brand-neonPink/70 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3 group">
+          <i data-lucide="ticket" class="w-5 h-5 text-white group-hover:rotate-12 transition-transform"></i>
+          <span>Claim Guestlist / Buy Tickets</span>
+        </a>
+        <a href="#vip-tables" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-card/90 border border-brand-neonGold/40 text-brand-neonGold hover:text-white hover:border-brand-neonGold font-syne font-bold text-sm uppercase tracking-widest shadow-lg shadow-brand-neonGold/10 hover:shadow-brand-neonGold/30 hover:bg-brand-neonGold/10 transition-all flex items-center justify-center gap-2">
+          <i data-lucide="crown" class="w-5 h-5"></i>
+          <span>Reserve VIP Cabana</span>
+        </a>
+        <button id="hero-soundtrack-play" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-brand-darker/80 border border-brand-border text-slate-300 hover:text-brand-neonCyan hover:border-brand-neonCyan text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+          <i data-lucide="play" class="w-4 h-4 text-brand-neonCyan"></i>
+          <span>Listen to DJ Live Mix</span>
+        </button>
+      </div>
+
+      <!-- Realtime Weekend Countdown Box -->
+      <div class="max-w-3xl mx-auto bg-gradient-to-b from-brand-card/90 to-brand-darker/90 border border-brand-border/80 rounded-3xl p-6 shadow-2xl backdrop-blur-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-left">
+          <div>
+            <div class="flex items-center gap-2 text-brand-neonPink font-bold text-xs uppercase tracking-widest mb-1">
+              <i data-lucide="flame" class="w-4 h-4"></i> NEXT MAJOR FESTIVAL COUNTDOWN
+            </div>
+            <h3 class="font-syne font-extrabold text-lg sm:text-xl text-white">
+              NEON MATRIX: SATURDAY NIGHT ULTRA MASSIVE
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Featuring 3 International Headliners & Laser Dome Experience</p>
+          </div>
+
+          <!-- Countdown Digits -->
+          <div class="flex items-center gap-3 font-syne shrink-0">
+            <div class="bg-brand-black/90 border border-brand-border rounded-xl px-3 py-2 text-center min-w-[58px]">
+              <div id="cd-days" class="text-2xl font-black text-brand-neonPink">02</div>
+              <div class="text-[9px] text-slate-500 font-bold tracking-wider uppercase">DAYS</div>
+            </div>
+            <span class="text-xl font-bold text-slate-600">:</span>
+            <div class="bg-brand-black/90 border border-brand-border rounded-xl px-3 py-2 text-center min-w-[58px]">
+              <div id="cd-hours" class="text-2xl font-black text-brand-neonPurple">14</div>
+              <div class="text-[9px] text-slate-500 font-bold tracking-wider uppercase">HOURS</div>
+            </div>
+            <span class="text-xl font-bold text-slate-600">:</span>
+            <div class="bg-brand-black/90 border border-brand-border rounded-xl px-3 py-2 text-center min-w-[58px]">
+              <div id="cd-minutes" class="text-2xl font-black text-brand-neonCyan">38</div>
+              <div class="text-[9px] text-slate-500 font-bold tracking-wider uppercase">MINS</div>
+            </div>
+            <span class="text-xl font-bold text-slate-600">:</span>
+            <div class="bg-brand-black/90 border border-brand-border rounded-xl px-3 py-2 text-center min-w-[58px]">
+              <div id="cd-seconds" class="text-2xl font-black text-brand-neonAcid">45</div>
+              <div class="text-[9px] text-slate-500 font-bold tracking-wider uppercase">SECS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Metrics & Vibe Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-14 pt-10 border-t border-brand-border/40 max-w-4xl mx-auto">
+        <div class="text-center">
+          <div class="font-syne font-extrabold text-3xl sm:text-4xl text-white tracking-tight">5+</div>
+          <div class="text-xs text-slate-400 font-medium uppercase tracking-wider mt-1">Tier-1 Metro Cities</div>
+        </div>
+        <div class="text-center">
+          <div class="font-syne font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink to-brand-neonPurple tracking-tight">180K+</div>
+          <div class="text-xs text-slate-400 font-medium uppercase tracking-wider mt-1">Nightlife Enthusiasts</div>
+        </div>
+        <div class="text-center">
+          <div class="font-syne font-extrabold text-3xl sm:text-4xl text-brand-neonCyan tracking-tight">45+</div>
+          <div class="text-xs text-slate-400 font-medium uppercase tracking-wider mt-1">Global DJ Headliners</div>
+        </div>
+        <div class="text-center">
+          <div class="font-syne font-extrabold text-3xl sm:text-4xl text-brand-neonGold tracking-tight">100%</div>
+          <div class="text-xs text-slate-400 font-medium uppercase tracking-wider mt-1">18+ Curated & Safe</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 5. VENUE SANCTUARY RADAR (DELHI, MUMBAI, GOA, BENGALURU, PUNE) -->
+  <!-- ========================================================================= -->
+  <section id="experiences" class="py-24 relative z-10 bg-brand-darker/60 border-y border-brand-border/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-brand-neonCyan text-xs font-extrabold uppercase tracking-widest mb-2">
+            <i data-lucide="compass" class="w-4 h-4"></i> PROXIMITY RADAR: 5–15 KM NEAR YOU
+          </div>
+          <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase">
+            TO NIGHT <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonCyan to-brand-neonPurple">SANCTUARIES</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+            Each venue is an architecturally sculpted temple of sound, lighting engineering, and bespoke luxury hospitality.
+          </p>
+        </div>
+
+        <!-- City Switcher Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <button data-filter-city="all" class="city-tab-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-neonCyan bg-brand-neonCyan/20 text-white transition-all whitespace-nowrap">
+            All Cities
+          </button>
+          <button data-filter-city="delhi" class="city-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-card text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            Delhi NCR
+          </button>
+          <button data-filter-city="mumbai" class="city-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-card text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            Mumbai
+          </button>
+          <button data-filter-city="goa" class="city-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-card text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            Goa
+          </button>
+          <button data-filter-city="bengaluru" class="city-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-card text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            Bengaluru
+          </button>
+          <button data-filter-city="pune" class="city-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-card text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            Pune
+          </button>
+        </div>
+      </div>
+
+      <!-- Venues Grid -->
+      <div id="venues-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Venue 1: Delhi NCR -->
+        <div class="venue-card group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonPink/60 transition-all duration-500 hover:shadow-[0_0_40px_rgba(255,0,127,0.2)]" data-city="delhi">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=1200&q=80" alt="To Night Vault Delhi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-brand-card/30 to-transparent"></div>
+            
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-black/80 backdrop-blur-md border border-white/20 text-[11px] font-bold text-brand-neonCyan flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Aerocity & CyberHub, Delhi NCR
+            </span>
+            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-brand-neonPink/90 text-white text-[10px] font-black uppercase">
+              18+ Strict Door
+            </span>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-semibold">
+              <span class="flex items-center gap-1 text-brand-neonGold">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> 4.9 (1.8K Reviews)
+              </span>
+              <span>10:00 PM – 4:30 AM</span>
+            </div>
+
+            <h3 class="font-syne font-black text-2xl text-white group-hover:text-brand-neonPink transition-colors">
+              TO NIGHT : THE VAULT
+            </h3>
+            <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+              Subterranean brutalist ultra-club equipped with 360-degree laser mapping, Funktion-One sound system, and elevated obsidian VIP booths.
+            </p>
+
+            <!-- Vibe Tags -->
+            <div class="flex flex-wrap gap-2 my-4">
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Underground Techno</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Deep House</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-neonPurple/20 text-brand-neonCyan font-semibold">Backstage Lounge</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-brand-border/60">
+              <div>
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Entry From</div>
+                <div class="font-syne font-bold text-white text-base">₹1,499 <span class="text-xs text-slate-400 font-normal">/ Full Cover</span></div>
+              </div>
+              <button class="open-rsvp-modal px-4 py-2 rounded-xl bg-brand-darker border border-brand-border hover:border-brand-neonPink text-slate-200 hover:text-white font-syne font-bold text-xs uppercase tracking-wider transition-all" data-venue="To Night : The Vault (Delhi NCR)" data-city="delhi">
+                RSVP / Table
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venue 2: Mumbai -->
+        <div class="venue-card group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonPurple/60 transition-all duration-500 hover:shadow-[0_0_40px_rgba(176,38,255,0.2)]" data-city="mumbai">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80" alt="To Night Sanctuary Mumbai" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-brand-card/30 to-transparent"></div>
+            
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-black/80 backdrop-blur-md border border-white/20 text-[11px] font-bold text-brand-neonCyan flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Lower Parel, Mumbai
+            </span>
+            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-brand-neonPurple/90 text-white text-[10px] font-black uppercase">
+              High Energy
+            </span>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-semibold">
+              <span class="flex items-center gap-1 text-brand-neonGold">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> 4.95 (2.4K Reviews)
+              </span>
+              <span>09:30 PM – 4:00 AM</span>
+            </div>
+
+            <h3 class="font-syne font-black text-2xl text-white group-hover:text-brand-neonPurple transition-colors">
+              TO NIGHT : THE SANCTUARY
+            </h3>
+            <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+              Multi-level glasshouse club with suspended LED chandeliers, celebrity DJ booth, premium mezzanine cabanas, and signature nitro mixology.
+            </p>
+
+            <div class="flex flex-wrap gap-2 my-4">
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Melodic & Afro</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Commercial VIP</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-neonPink/20 text-brand-neonPink font-semibold">Champagne Showers</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-brand-border/60">
+              <div>
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Entry From</div>
+                <div class="font-syne font-bold text-white text-base">₹1,999 <span class="text-xs text-slate-400 font-normal">/ Full Cover</span></div>
+              </div>
+              <button class="open-rsvp-modal px-4 py-2 rounded-xl bg-brand-darker border border-brand-border hover:border-brand-neonPurple text-slate-200 hover:text-white font-syne font-bold text-xs uppercase tracking-wider transition-all" data-venue="To Night : The Sanctuary (Mumbai)" data-city="mumbai">
+                RSVP / Table
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venue 3: Goa -->
+        <div class="venue-card group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonCyan/60 transition-all duration-500 hover:shadow-[0_0_40px_rgba(0,240,255,0.2)]" data-city="goa">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=1200&q=80" alt="To Night Bohemia Goa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-brand-card/30 to-transparent"></div>
+            
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-black/80 backdrop-blur-md border border-white/20 text-[11px] font-bold text-brand-neonCyan flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Vagator Cliff, North Goa
+            </span>
+            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-brand-neonCyan/90 text-brand-black text-[10px] font-black uppercase">
+              Sundowner to 6AM
+            </span>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-semibold">
+              <span class="flex items-center gap-1 text-brand-neonGold">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> 5.0 (3.1K Reviews)
+              </span>
+              <span>06:00 PM – 06:00 AM</span>
+            </div>
+
+            <h3 class="font-syne font-black text-2xl text-white group-hover:text-brand-neonCyan transition-colors">
+              TO NIGHT : BOHEMIA CLIFF
+            </h3>
+            <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+              Cliffside open-air amphitheater with infinity pool dancefloor, bonfire lounges, international festival production, and sunrise afterparties.
+            </p>
+
+            <div class="flex flex-wrap gap-2 my-4">
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Psy & Progressive</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Sundowner Sessions</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-neonAcid/20 text-brand-neonAcid font-semibold">Beachfront Villa Access</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-brand-border/60">
+              <div>
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Entry From</div>
+                <div class="font-syne font-bold text-white text-base">₹2,499 <span class="text-xs text-slate-400 font-normal">/ Festival Pass</span></div>
+              </div>
+              <button class="open-rsvp-modal px-4 py-2 rounded-xl bg-brand-darker border border-brand-border hover:border-brand-neonCyan text-slate-200 hover:text-white font-syne font-bold text-xs uppercase tracking-wider transition-all" data-venue="To Night : Bohemia Cliff (Goa)" data-city="goa">
+                RSVP / Table
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venue 4: Bengaluru -->
+        <div class="venue-card group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonGold/60 transition-all duration-500 hover:shadow-[0_0_40px_rgba(255,184,0,0.2)]" data-city="bengaluru">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?auto=format&fit=crop&w=1200&q=80" alt="To Night Zenith Bengaluru" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-brand-card/30 to-transparent"></div>
+            
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-black/80 backdrop-blur-md border border-white/20 text-[11px] font-bold text-brand-neonCyan flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Indiranagar & UB City, Bengaluru
+            </span>
+            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-brand-neonGold/90 text-brand-black text-[10px] font-black uppercase">
+              Rooftop + Club
+            </span>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-semibold">
+              <span class="flex items-center gap-1 text-brand-neonGold">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> 4.88 (1.5K Reviews)
+              </span>
+              <span>08:00 PM – 01:30 AM</span>
+            </div>
+
+            <h3 class="font-syne font-black text-2xl text-white group-hover:text-brand-neonGold transition-colors">
+              TO NIGHT : ZENITH SKY
+            </h3>
+            <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+              Helipad-inspired rooftop club towering over the city skyline with kinetic light ring, craft mixology labs, and elite tech-house artists.
+            </p>
+
+            <div class="flex flex-wrap gap-2 my-4">
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Tech House</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Skyline Lounge</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-neonGold/20 text-brand-neonGold font-semibold">Craft Mixology</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-brand-border/60">
+              <div>
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Entry From</div>
+                <div class="font-syne font-bold text-white text-base">₹1,799 <span class="text-xs text-slate-400 font-normal">/ Full Cover</span></div>
+              </div>
+              <button class="open-rsvp-modal px-4 py-2 rounded-xl bg-brand-darker border border-brand-border hover:border-brand-neonGold text-slate-200 hover:text-white font-syne font-bold text-xs uppercase tracking-wider transition-all" data-venue="To Night : Zenith Sky (Bengaluru)" data-city="bengaluru">
+                RSVP / Table
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venue 5: Pune -->
+        <div class="venue-card group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonAcid/60 transition-all duration-500 hover:shadow-[0_0_40px_rgba(16,255,160,0.2)]" data-city="pune">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80" alt="To Night Mirage Pune" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-brand-card/30 to-transparent"></div>
+            
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-black/80 backdrop-blur-md border border-white/20 text-[11px] font-bold text-brand-neonCyan flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Koregaon Park, Pune
+            </span>
+            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-brand-neonAcid/90 text-brand-black text-[10px] font-black uppercase">
+              Youth & Energy
+            </span>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-semibold">
+              <span class="flex items-center gap-1 text-brand-neonGold">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> 4.9 (1.2K Reviews)
+              </span>
+              <span>08:30 PM – 02:30 AM</span>
+            </div>
+
+            <h3 class="font-syne font-black text-2xl text-white group-hover:text-brand-neonAcid transition-colors">
+              TO NIGHT : MIRAGE NOIR
+            </h3>
+            <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+              Hyper-energetic sound dome with cryogenic co2 jets, floating dance stages, neon gaming lounges, and college-pro VIP party packages.
+            </p>
+
+            <div class="flex flex-wrap gap-2 my-4">
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">EDM & Bass</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-darker border border-brand-border text-slate-300 font-semibold">Commercial Hits</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-lg bg-brand-neonAcid/20 text-brand-neonAcid font-semibold">Group Packages</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-brand-border/60">
+              <div>
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Entry From</div>
+                <div class="font-syne font-bold text-white text-base">₹1,299 <span class="text-xs text-slate-400 font-normal">/ Full Cover</span></div>
+              </div>
+              <button class="open-rsvp-modal px-4 py-2 rounded-xl bg-brand-darker border border-brand-border hover:border-brand-neonAcid text-slate-200 hover:text-white font-syne font-bold text-xs uppercase tracking-wider transition-all" data-venue="To Night : Mirage Noir (Pune)" data-city="pune">
+                RSVP / Table
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 6. UPCOMING EVENTS & INTERNATIONAL DJ LINEUPS (LIVE TICKET CHECKOUT) -->
+  <!-- ========================================================================= -->
+  <section id="events" class="py-24 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 text-brand-neonPink text-xs font-extrabold uppercase tracking-widest mb-2">
+          <i data-lucide="disc-3" class="w-4 h-4 animate-spin-slow"></i> LIVE CONCERTS, CLUB NIGHTS & FESTIVALS
+        </div>
+        <h2 class="font-syne font-black text-3xl sm:text-5xl text-white tracking-tight uppercase">
+          TONIGHT & THIS <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan">WEEKEND LINEUP</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Secure early-bird access, guestlist entry, or backstage VIP artist passes before tickets sell out.
+        </p>
+
+        <!-- Genre & Timing Filters -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <button data-event-filter="all" class="event-filter-btn active px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-neonPink text-white border border-brand-neonPink transition-all">
+            All Events
+          </button>
+          <button data-event-filter="tonight" class="event-filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-darker text-slate-300 border border-brand-border hover:border-brand-neonCyan hover:text-white transition-all">
+            🔥 Happening Tonight
+          </button>
+          <button data-event-filter="techno" class="event-filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-darker text-slate-300 border border-brand-border hover:border-brand-neonPurple hover:text-white transition-all">
+            Techno & Underground
+          </button>
+          <button data-event-filter="international" class="event-filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-darker text-slate-300 border border-brand-border hover:border-brand-neonGold hover:text-white transition-all">
+            International DJs
+          </button>
+          <button data-event-filter="ladies" class="event-filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-darker text-slate-300 border border-brand-border hover:border-brand-neonAcid hover:text-white transition-all">
+            Ladies Night & Couples
+          </button>
+        </div>
+      </div>
+
+      <!-- Events Listing Grid -->
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Event 1 -->
+        <div class="event-card group bg-brand-card/90 border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonPink transition-all duration-300 flex flex-col justify-between" data-category="tonight techno" data-city="delhi">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80" alt="Cyberpunk Melodic Night" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/30 to-transparent"></div>
+              
+              <!-- Date Tag -->
+              <div class="absolute top-4 left-4 bg-brand-black/90 backdrop-blur-md border border-white/20 rounded-2xl px-3 py-1.5 text-center shadow-lg">
+                <div class="font-syne font-black text-brand-neonPink text-lg leading-none">TONIGHT</div>
+                <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">10:00 PM ONWARDS</div>
+              </div>
+
+              <!-- City & Headliner Tag -->
+              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[11px] font-bold text-brand-neonCyan border border-white/10 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Aerocity, Delhi
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-red-600/90 text-white text-[10px] font-black uppercase tracking-wider animate-pulse">
+                  85% SOLD OUT
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-brand-neonPurple font-bold uppercase tracking-wider mb-1">
+                <span>HEADLINER: DJ VALENTINA (BERLIN)</span>
+              </div>
+              <h3 class="font-syne font-extrabold text-2xl text-white group-hover:text-brand-neonPink transition-colors">
+                CYBERPUNK NEON NOIR: VOL. IV
+              </h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                Heavy industrial kicks, hypnotic synths, laser prism dome, and custom visuals crafted exclusively for To Night.
+              </p>
+
+              <!-- Ticket Types Preview -->
+              <div class="grid grid-cols-2 gap-2 my-4 text-[11px]">
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Couples Pass</div>
+                  <div class="font-bold text-white">₹1,999 (Full Cover)</div>
+                </div>
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">VIP Backstage</div>
+                  <div class="font-bold text-brand-neonGold">₹4,999</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0">
+            <button class="book-ticket-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-neonPink to-brand-neonPurple text-white font-syne font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-lg shadow-brand-neonPink/20 flex items-center justify-center gap-2" data-event-title="CYBERPUNK NEON NOIR: VOL. IV" data-event-city="Delhi NCR" data-event-price="1999" data-event-venue="To Night Vault Aerocity">
+              <i data-lucide="ticket" class="w-4 h-4"></i>
+              <span>Book Instant Pass & QR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="event-card group bg-brand-card/90 border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonCyan transition-all duration-300 flex flex-col justify-between" data-category="tonight international" data-city="mumbai">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80" alt="Mumbai Neon Odyssey" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/30 to-transparent"></div>
+              
+              <div class="absolute top-4 left-4 bg-brand-black/90 backdrop-blur-md border border-white/20 rounded-2xl px-3 py-1.5 text-center shadow-lg">
+                <div class="font-syne font-black text-brand-neonCyan text-lg leading-none">SATURDAY</div>
+                <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">THIS WEEKEND</div>
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[11px] font-bold text-brand-neonCyan border border-white/10 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Lower Parel, Mumbai
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-neonPurple/90 text-white text-[10px] font-black uppercase tracking-wider">
+                  EXCLUSIVE
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-brand-neonCyan font-bold uppercase tracking-wider mb-1">
+                <span>HEADLINER: ALESSANDRO MORETTI (IBIZA)</span>
+              </div>
+              <h3 class="font-syne font-extrabold text-2xl text-white group-hover:text-brand-neonCyan transition-colors">
+                MUMBAI AFTER DARK: THE ODYSSEY
+              </h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                A 7-hour non-stop melodic techno and afrobeat journey featuring international artists and luxury bottle shows.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2 my-4 text-[11px]">
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Early Bird Pass</div>
+                  <div class="font-bold text-white">₹2,499 (Full Cover)</div>
+                </div>
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">VIP Group of 4</div>
+                  <div class="font-bold text-brand-neonCyan">₹9,999</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0">
+            <button class="book-ticket-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-neonCyan via-brand-neonPurple to-brand-neonPink text-white font-syne font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-lg shadow-brand-neonCyan/20 flex items-center justify-center gap-2" data-event-title="MUMBAI AFTER DARK: THE ODYSSEY" data-event-city="Mumbai" data-event-price="2499" data-event-venue="To Night Sanctuary Lower Parel">
+              <i data-lucide="ticket" class="w-4 h-4"></i>
+              <span>Book Instant Pass & QR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="event-card group bg-brand-card/90 border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonAcid transition-all duration-300 flex flex-col justify-between" data-category="international techno" data-city="goa">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=80" alt="Goa Sunrise Odyssey" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/30 to-transparent"></div>
+              
+              <div class="absolute top-4 left-4 bg-brand-black/90 backdrop-blur-md border border-white/20 rounded-2xl px-3 py-1.5 text-center shadow-lg">
+                <div class="font-syne font-black text-brand-neonAcid text-lg leading-none">SUNDAY</div>
+                <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">SUNDOWNER 6PM</div>
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[11px] font-bold text-brand-neonCyan border border-white/10 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Vagator Cliff, Goa
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-neonAcid text-brand-black text-[10px] font-black uppercase tracking-wider">
+                  POOL & SUNSET
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-brand-neonAcid font-bold uppercase tracking-wider mb-1">
+                <span>HEADLINERS: BORIS B2B ARTBAT TRIBUTE</span>
+              </div>
+              <h3 class="font-syne font-extrabold text-2xl text-white group-hover:text-brand-neonAcid transition-colors">
+                SOLACE: SUNDOWNER TO SUNRISE
+              </h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                Open-air cliffside festival with sea-view dance deck, artisan cocktail garden, and morning afterhours.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2 my-4 text-[11px]">
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Festival Pass</div>
+                  <div class="font-bold text-white">₹2,999 (Full Cover)</div>
+                </div>
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Cabana for 6</div>
+                  <div class="font-bold text-brand-neonAcid">₹24,999</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0">
+            <button class="book-ticket-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-neonAcid to-brand-neonCyan text-brand-black font-syne font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-lg shadow-brand-neonAcid/20 flex items-center justify-center gap-2" data-event-title="SOLACE: SUNDOWNER TO SUNRISE" data-event-city="Goa" data-event-price="2999" data-event-venue="To Night Bohemia Cliff Goa">
+              <i data-lucide="ticket" class="w-4 h-4"></i>
+              <span>Book Instant Pass & QR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 4 -->
+        <div class="event-card group bg-brand-card/90 border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonGold transition-all duration-300 flex flex-col justify-between" data-category="ladies tonight" data-city="bengaluru">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80" alt="Bengaluru Rooftop Fever" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/30 to-transparent"></div>
+              
+              <div class="absolute top-4 left-4 bg-brand-black/90 backdrop-blur-md border border-white/20 rounded-2xl px-3 py-1.5 text-center shadow-lg">
+                <div class="font-syne font-black text-brand-neonGold text-lg leading-none">FRIDAY</div>
+                <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">8:00 PM ONWARDS</div>
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[11px] font-bold text-brand-neonCyan border border-white/10 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Indiranagar, Bengaluru
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-neonGold text-brand-black text-[10px] font-black uppercase tracking-wider">
+                  FREE FOR LADIES
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-brand-neonGold font-bold uppercase tracking-wider mb-1">
+                <span>LADIES GLAMOUR & TECH GROOVES</span>
+              </div>
+              <h3 class="font-syne font-extrabold text-2xl text-white group-hover:text-brand-neonGold transition-colors">
+                VELVET SKY: LADIES NIGHT & DEEP TECH
+              </h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                Complimentary signature cocktails for ladies till 11:30 PM, rooftop skyline view, and live percussionist.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2 my-4 text-[11px]">
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Ladies Guestlist</div>
+                  <div class="font-bold text-brand-neonAcid">FREE (RSVP Req.)</div>
+                </div>
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Stag / Couple</div>
+                  <div class="font-bold text-white">₹1,499 (Full Cover)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0">
+            <button class="book-ticket-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-neonGold to-brand-neonPink text-brand-black font-syne font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-lg shadow-brand-neonGold/20 flex items-center justify-center gap-2" data-event-title="VELVET SKY: LADIES NIGHT & DEEP TECH" data-event-city="Bengaluru" data-event-price="1499" data-event-venue="To Night Zenith Sky Bengaluru">
+              <i data-lucide="ticket" class="w-4 h-4"></i>
+              <span>Book Instant Pass & QR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 5 -->
+        <div class="event-card group bg-brand-card/90 border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonPurple transition-all duration-300 flex flex-col justify-between" data-category="tonight techno" data-city="pune">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80" alt="Pune Underground Eclipse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/30 to-transparent"></div>
+              
+              <div class="absolute top-4 left-4 bg-brand-black/90 backdrop-blur-md border border-white/20 rounded-2xl px-3 py-1.5 text-center shadow-lg">
+                <div class="font-syne font-black text-brand-neonPurple text-lg leading-none">SATURDAY</div>
+                <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">9:00 PM ONWARDS</div>
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[11px] font-bold text-brand-neonCyan border border-white/10 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-brand-neonPink"></i> Koregaon Park, Pune
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-neonPurple/90 text-white text-[10px] font-black uppercase tracking-wider">
+                  STUDENT & PRO
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-brand-neonPurple font-bold uppercase tracking-wider mb-1">
+                <span>HEADLINER: DJ KINETIC (GOA/PUNE)</span>
+              </div>
+              <h3 class="font-syne font-extrabold text-2xl text-white group-hover:text-brand-neonPurple transition-colors">
+                ECLIPSE: PUNE HYPER-RHYTHM
+              </h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                High-energy commercial EDM and bass explosions with cold fire pyro sparklers and cryogenic co2 canons.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2 my-4 text-[11px]">
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">College 18+ Special</div>
+                  <div class="font-bold text-brand-neonCyan">₹999 (Full Cover)</div>
+                </div>
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Group of 5</div>
+                  <div class="font-bold text-white">₹4,499</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0">
+            <button class="book-ticket-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-neonPurple to-brand-neonPink text-white font-syne font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-lg shadow-brand-neonPurple/20 flex items-center justify-center gap-2" data-event-title="ECLIPSE: PUNE HYPER-RHYTHM" data-event-city="Pune" data-event-price="999" data-event-venue="To Night Mirage Noir Pune">
+              <i data-lucide="ticket" class="w-4 h-4"></i>
+              <span>Book Instant Pass & QR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 6: Secret Afterhours -->
+        <div class="event-card group bg-brand-card/90 border border-brand-neonGold/50 rounded-3xl overflow-hidden hover:border-brand-neonGold transition-all duration-300 flex flex-col justify-between relative shadow-[0_0_30px_rgba(255,184,0,0.15)]" data-category="techno international" data-city="delhi">
+          <div class="absolute -right-12 top-6 rotate-45 bg-gradient-to-r from-brand-neonGold to-brand-neonPink text-brand-black font-syne font-black text-[10px] py-1 px-12 uppercase tracking-widest shadow-lg z-20">
+            SECRET
+          </div>
+
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80" alt="Secret Afterhours" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/40 to-transparent"></div>
+              
+              <div class="absolute top-4 left-4 bg-brand-black/90 backdrop-blur-md border border-brand-neonGold/40 rounded-2xl px-3 py-1.5 text-center shadow-lg">
+                <div class="font-syne font-black text-brand-neonGold text-lg leading-none">03:00 AM</div>
+                <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">AFTERHOURS ONLY</div>
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[11px] font-bold text-brand-neonGold border border-brand-neonGold/40 flex items-center gap-1">
+                  <i data-lucide="lock" class="w-3 h-3 text-brand-neonGold"></i> Undisclosed Vault, Delhi NCR
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-brand-neonGold font-bold uppercase tracking-wider mb-1">
+                <span>MEMBERS & BLACK CARD HOLDERS ONLY</span>
+              </div>
+              <h3 class="font-syne font-extrabold text-2xl text-white group-hover:text-brand-neonGold transition-colors">
+                THE SHADOW ROOM: 3AM - SUNRISE
+              </h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                No phone cameras allowed. Strict guest curation, deep underground hypnotic techno, and private bar service.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2 my-4 text-[11px]">
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Black Card Access</div>
+                  <div class="font-bold text-brand-neonAcid">Direct Entry</div>
+                </div>
+                <div class="p-2 rounded-xl bg-brand-darker border border-brand-border">
+                  <div class="text-slate-400">Secret List RSVP</div>
+                  <div class="font-bold text-brand-neonGold">₹3,500</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0">
+            <button class="book-ticket-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-neonGold via-yellow-500 to-amber-600 text-brand-black font-syne font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-lg shadow-brand-neonGold/20 flex items-center justify-center gap-2" data-event-title="THE SHADOW ROOM: 3AM - SUNRISE" data-event-city="Delhi NCR" data-event-price="3500" data-event-venue="Undisclosed Secret Vault (Delhi NCR)">
+              <i data-lucide="key" class="w-4 h-4"></i>
+              <span>Request Secret Room Pass</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 7. VIP TABLES, CABANAS & BOTTLE SERVICE CONCIERGE -->
+  <!-- ========================================================================= -->
+  <section id="vip-tables" class="py-24 relative z-10 bg-brand-darker/80 border-t border-brand-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 text-brand-neonGold text-xs font-extrabold uppercase tracking-widest mb-2">
+          <i data-lucide="crown" class="w-4 h-4"></i> ELEVATE YOUR NIGHT TO ICONIC STATUS
+        </div>
+        <h2 class="font-syne font-black text-3xl sm:text-5xl text-white tracking-tight uppercase">
+          VIP TABLES & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonGold via-amber-400 to-brand-neonPink">BOTTLE SERVICE</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Skip queues, enjoy dedicated mixologists, cold-sparkler bottle presentations, and prime vantage points right next to the DJ booth.
+        </p>
+      </div>
+
+      <!-- VIP Table Tier Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+        
+        <!-- Tier 1: Dancefloor High Table -->
+        <div class="vip-tier-card bg-brand-card border border-brand-border rounded-3xl p-8 hover:border-brand-neonCyan transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-brand-neonCyan/20 text-brand-neonCyan text-xs font-bold uppercase tracking-wider">
+                Center Stage
+              </span>
+              <span class="text-xs text-slate-400 font-semibold">4–6 Guests</span>
+            </div>
+            <h3 class="font-syne font-black text-2xl text-white mb-2">DANCEFLOOR HIGH TABLE</h3>
+            <p class="text-xs text-slate-400 mb-6">
+              Placed in the beating heart of the club. Direct energy of the crowd with elevated standing table and personal server.
+            </p>
+
+            <div class="font-syne text-3xl font-black text-white mb-6">
+              ₹25,000 <span class="text-xs text-slate-400 font-normal">/ Minimum Spend</span>
+            </div>
+
+            <ul class="space-y-3 text-xs text-slate-300 mb-8">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonCyan"></i> 100% redeemable on food & premium spirits</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonCyan"></i> Express VIP Door Entry for 6 people</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonCyan"></i> Dedicated Table Attendant & Mixers</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonCyan"></i> 1 Complimentary Shisha / Hookah flavor</li>
+            </ul>
+          </div>
+
+          <button class="open-table-modal w-full py-4 rounded-xl bg-brand-darker border border-brand-neonCyan/50 hover:bg-brand-neonCyan hover:text-brand-black text-brand-neonCyan font-syne font-bold text-xs uppercase tracking-wider transition-all" data-table-tier="Dancefloor High Table" data-min-spend="25000">
+            Book High Table
+          </button>
+        </div>
+
+        <!-- Tier 2: The Obsidian DJ Booth (Featured) -->
+        <div class="vip-tier-card bg-gradient-to-b from-brand-card via-brand-darker to-brand-card border-2 border-brand-neonGold rounded-3xl p-8 shadow-[0_0_50px_rgba(255,184,0,0.25)] relative flex flex-col justify-between scale-105 z-20">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-brand-neonGold to-brand-neonPink text-brand-black font-syne font-black text-[11px] uppercase tracking-widest shadow-lg">
+            MOST COVETED • BACKSTAGE
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4 mt-2">
+              <span class="px-3 py-1 rounded-full bg-brand-neonGold/20 text-brand-neonGold text-xs font-bold uppercase tracking-wider">
+                Beside DJ Console
+              </span>
+              <span class="text-xs text-brand-neonGold font-semibold">8–12 Guests</span>
+            </div>
+            <h3 class="font-syne font-black text-2xl text-white mb-2">THE OBSIDIAN DJ BOOTH</h3>
+            <p class="text-xs text-slate-300 mb-6">
+              Directly alongside the headliner DJ console. Elevated velvet plush seating, sound immersion, private security, and ceremonial champagne sparklers.
+            </p>
+
+            <div class="font-syne text-3xl font-black text-brand-neonGold mb-6">
+              ₹60,000 <span class="text-xs text-slate-400 font-normal">/ Minimum Spend</span>
+            </div>
+
+            <ul class="space-y-3 text-xs text-slate-200 mb-8">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonGold"></i> 100% redeemable on Top-Shelf liquor & menu</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonGold"></i> Ultra-Fast VIP Backstage Entry for 12 guests</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonGold"></i> Personal Butler & Master Mixologist at table</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonGold"></i> Pyro Sparkler & LED Bottle Train Presentation</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonGold"></i> Meet & Greet photo with Headliner DJ</li>
+            </ul>
+          </div>
+
+          <button class="open-table-modal w-full py-4 rounded-xl bg-gradient-to-r from-brand-neonGold via-amber-400 to-brand-neonPink text-brand-black font-syne font-extrabold text-xs uppercase tracking-wider hover:opacity-95 shadow-lg shadow-brand-neonGold/30 transition-all" data-table-tier="The Obsidian DJ Booth" data-min-spend="60000">
+            Lock Obsidian DJ Booth
+          </button>
+        </div>
+
+        <!-- Tier 3: The Sky Penthouse Cabana -->
+        <div class="vip-tier-card bg-brand-card border border-brand-border rounded-3xl p-8 hover:border-brand-neonPink transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-brand-neonPink/20 text-brand-neonPink text-xs font-bold uppercase tracking-wider">
+                Private Sanctuary
+              </span>
+              <span class="text-xs text-slate-400 font-semibold">15–20 Guests</span>
+            </div>
+            <h3 class="font-syne font-black text-2xl text-white mb-2">THE SKY CABANA VILLA</h3>
+            <p class="text-xs text-slate-400 mb-6">
+              Private glass-enclosed luxury cabana with private bar, personal DJ monitor control, dedicated bouncer, and private washroom suite.
+            </p>
+
+            <div class="font-syne text-3xl font-black text-white mb-6">
+              ₹1,20,000 <span class="text-xs text-slate-400 font-normal">/ Minimum Spend</span>
+            </div>
+
+            <ul class="space-y-3 text-xs text-slate-300 mb-8">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonPink"></i> 100% redeemable on Dom Pérignon, Macallan & food</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonPink"></i> Private Valet Parking & Chauffeur Coordination</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonPink"></i> Dedicated Executive Bodyguard at Cabana</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-neonPink"></i> Custom LED Welcome Message on Main Screen</li>
+            </ul>
+          </div>
+
+          <button class="open-table-modal w-full py-4 rounded-xl bg-brand-darker border border-brand-neonPink/50 hover:bg-brand-neonPink hover:text-white text-brand-neonPink font-syne font-bold text-xs uppercase tracking-wider transition-all" data-table-tier="The Sky Cabana Villa" data-min-spend="120000">
+            Book Sky Cabana
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Interactive Bottle Service & Tab Calculator -->
+      <div class="bg-brand-card/90 border border-brand-border rounded-3xl p-8 sm:p-12 shadow-2xl backdrop-blur-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 text-brand-neonCyan text-xs font-bold uppercase tracking-wider mb-2">
+              <i data-lucide="calculator" class="w-4 h-4"></i> INTERACTIVE BOTTLE SERVICE CALCULATOR
+            </div>
+            <h3 class="font-syne font-black text-2xl sm:text-3xl text-white mb-3">
+              PLAN YOUR SQUAD'S NIGHT BUDGET
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mb-6">
+              Estimate your bottle tally, split costs seamlessly across friends, and verify minimum spend requirements before reserving.
+            </p>
+
+            <div class="space-y-4 text-xs font-medium">
+              <!-- Select Bottle 1 -->
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-brand-darker border border-brand-border">
+                <div class="flex items-center gap-3">
+                  <span class="text-xl">🍾</span>
+                  <div>
+                    <div class="text-white font-bold">Don Julio 1942 Añejo Tequila</div>
+                    <div class="text-slate-400">₹38,000 / 750ml</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button class="calc-btn-minus w-7 h-7 rounded-lg bg-brand-card border border-brand-border text-white flex items-center justify-center font-bold text-base hover:border-brand-neonPink" data-item="donjulio" data-price="38000">-</button>
+                  <span id="qty-donjulio" class="font-syne font-bold text-white text-sm min-w-[16px] text-center">1</span>
+                  <button class="calc-btn-plus w-7 h-7 rounded-lg bg-brand-card border border-brand-border text-white flex items-center justify-center font-bold text-base hover:border-brand-neonPink" data-item="donjulio" data-price="38000">+</button>
+                </div>
+              </div>
+
+              <!-- Select Bottle 2 -->
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-brand-darker border border-brand-border">
+                <div class="flex items-center gap-3">
+                  <span class="text-xl">🥂</span>
+                  <div>
+                    <div class="text-white font-bold">Dom Pérignon Vintage Champagne</div>
+                    <div class="text-slate-400">₹32,000 / 750ml</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button class="calc-btn-minus w-7 h-7 rounded-lg bg-brand-card border border-brand-border text-white flex items-center justify-center font-bold text-base hover:border-brand-neonPink" data-item="domp" data-price="32000">-</button>
+                  <span id="qty-domp" class="font-syne font-bold text-white text-sm min-w-[16px] text-center">0</span>
+                  <button class="calc-btn-plus w-7 h-7 rounded-lg bg-brand-card border border-brand-border text-white flex items-center justify-center font-bold text-base hover:border-brand-neonPink" data-item="domp" data-price="32000">+</button>
+                </div>
+              </div>
+
+              <!-- Select Bottle 3 -->
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-brand-darker border border-brand-border">
+                <div class="flex items-center gap-3">
+                  <span class="text-xl">🍸</span>
+                  <div>
+                    <div class="text-white font-bold">Grey Goose VX / Belvedere Vodka</div>
+                    <div class="text-slate-400">₹14,000 / 750ml</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button class="calc-btn-minus w-7 h-7 rounded-lg bg-brand-card border border-brand-border text-white flex items-center justify-center font-bold text-base hover:border-brand-neonPink" data-item="vodka" data-price="14000">-</button>
+                  <span id="qty-vodka" class="font-syne font-bold text-white text-sm min-w-[16px] text-center">1</span>
+                  <button class="calc-btn-plus w-7 h-7 rounded-lg bg-brand-card border border-brand-border text-white flex items-center justify-center font-bold text-base hover:border-brand-neonPink" data-item="vodka" data-price="14000">+</button>
+                </div>
+              </div>
+
+              <!-- Select Guests for Splitting -->
+              <div class="flex items-center justify-between pt-2">
+                <span class="text-slate-300 font-semibold">Split between squad members:</span>
+                <div class="flex items-center gap-2">
+                  <button class="split-btn px-3 py-1 rounded-lg bg-brand-darker border border-brand-border text-white hover:border-brand-neonCyan" data-split="4">4</button>
+                  <button class="split-btn px-3 py-1 rounded-lg bg-brand-neonCyan text-brand-black font-bold border border-brand-neonCyan" data-split="6">6</button>
+                  <button class="split-btn px-3 py-1 rounded-lg bg-brand-darker border border-brand-border text-white hover:border-brand-neonCyan" data-split="8">8</button>
+                  <button class="split-btn px-3 py-1 rounded-lg bg-brand-darker border border-brand-border text-white hover:border-brand-neonCyan" data-split="10">10</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Calculation Card -->
+          <div class="bg-gradient-to-br from-brand-darker via-brand-card to-brand-black border border-brand-neonPurple/50 rounded-3xl p-8 shadow-xl text-center relative overflow-hidden">
+            <div class="text-xs text-brand-neonCyan font-bold uppercase tracking-widest mb-1">ESTIMATED BOTTLE TALLY</div>
+            <div id="calc-total-amount" class="font-syne font-black text-4xl sm:text-5xl text-white tracking-tight my-2">
+              ₹52,000
+            </div>
+            <div class="text-xs text-slate-400 mb-6">
+              Qualifies for: <strong class="text-brand-neonGold">THE OBSIDIAN DJ BOOTH</strong>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-brand-black/80 border border-brand-border mb-6">
+              <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">Per Person Split (6 friends)</div>
+              <div id="calc-per-person" class="font-syne font-extrabold text-2xl text-brand-neonAcid">
+                ₹8,667 <span class="text-xs font-normal text-slate-400">/ each</span>
+              </div>
+            </div>
+
+            <button id="calc-book-cta" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan text-white font-syne font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-neonPink/30 hover:scale-[1.02] transition-all">
+              Lock This Bottle Package Now
+            </button>
+            <div class="text-[10px] text-slate-500 mt-3">Tax & standard service charges included at checkout</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 8. EXCLUSIVE NIGHT SERVICES (CHAUFFEUR, AFTER-PARTY VILLAS, SECURITY) -->
+  <!-- ========================================================================= -->
+  <section id="night-services" class="py-24 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-brand-neonCyan text-xs font-extrabold uppercase tracking-widest mb-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> BEYOND THE DANCEFLOOR
+          </div>
+          <h2 class="font-syne font-black text-3xl sm:text-5xl text-white tracking-tight uppercase">
+            EXCLUSIVE <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonCyan via-brand-neonPurple to-brand-neonPink">NIGHT SERVICES</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+            We engineer seamless, ultra-secure, and unforgettable nocturnal experiences from doorstep to afterhours sunrise.
+          </p>
+        </div>
+        <div>
+          <a href="#contact" class="inline-flex items-center gap-2 text-xs font-syne font-bold text-brand-neonCyan uppercase tracking-wider hover:underline">
+            <span>24/7 Night Concierge Hotline</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Service 1: Safe Night Chauffeur -->
+        <div class="service-card group bg-brand-card/80 border border-brand-border rounded-3xl p-6 hover:border-brand-neonCyan transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-neonCyan/10 border border-brand-neonCyan/30 flex items-center justify-center text-brand-neonCyan mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="car" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne font-bold text-xl text-white mb-2">SAFE NIGHT CHAUFFEUR</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Luxury Mercedes/BMW rides with verified executive drivers. On-demand pickups within 5–15 km for safe party return.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-border/60 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-brand-neonCyan">From ₹2,499 / Drop</span>
+            <button class="open-service-modal text-xs text-slate-300 hover:text-white font-semibold flex items-center gap-1" data-service="Safe Night Chauffeur">
+              Book <i data-lucide="chevron-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 2: Private Afterparty Villas -->
+        <div class="service-card group bg-brand-card/80 border border-brand-border rounded-3xl p-6 hover:border-brand-neonPurple transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-neonPurple/10 border border-brand-neonPurple/30 flex items-center justify-center text-brand-neonPurple mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="home" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne font-bold text-xl text-white mb-2">AFTER-PARTY VILLAS</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Curated private pool villas in Goa, Delhi NCR farmhouses, and Mumbai penthouses with private sound setups & catering.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-border/60 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-brand-neonPurple">From ₹45,000 / Night</span>
+            <button class="open-service-modal text-xs text-slate-300 hover:text-white font-semibold flex items-center gap-1" data-service="After-Party Villas & Penthouses">
+              Book <i data-lucide="chevron-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 3: VIP Executive Security & Escort -->
+        <div class="service-card group bg-brand-card/80 border border-brand-border rounded-3xl p-6 hover:border-brand-neonPink transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-neonPink/10 border border-brand-neonPink/30 flex items-center justify-center text-brand-neonPink mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="shield" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne font-bold text-xl text-white mb-2">VIP CLOSE SECURITY</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Discreet, professional personal protection officers and VIP door hostesses ensuring peace of mind for groups and high-profile guests.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-border/60 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-brand-neonPink">From ₹8,000 / Night</span>
+            <button class="open-service-modal text-xs text-slate-300 hover:text-white font-semibold flex items-center gap-1" data-service="VIP Close Security & Escort">
+              Book <i data-lucide="chevron-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 4: Pyro & Celebration Shows -->
+        <div class="service-card group bg-brand-card/80 border border-brand-border rounded-3xl p-6 hover:border-brand-neonGold transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-neonGold/10 border border-brand-neonGold/30 flex items-center justify-center text-brand-neonGold mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="sparkles" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne font-bold text-xl text-white mb-2">PYRO & BIRTHDAY SHOWS</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Custom digital LED name banners, cold sparkler parades, champagne showers, and confetti cannons for milestone birthdays & celebrations.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-border/60 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-brand-neonGold">From ₹12,000 / Show</span>
+            <button class="open-service-modal text-xs text-slate-300 hover:text-white font-semibold flex items-center gap-1" data-service="Pyro & Celebration Shows">
+              Book <i data-lucide="chevron-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 9. SENSORY MIXOLOGY & GASTRONOMY LOUNGE -->
+  <!-- ========================================================================= -->
+  <section id="mixology" class="py-24 relative z-10 bg-brand-darker/60 border-y border-brand-border/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 text-brand-neonAcid text-xs font-extrabold uppercase tracking-widest mb-2">
+          <i data-lucide="glass-water" class="w-4 h-4"></i> ALCHEMY OF THE NIGHT
+        </div>
+        <h2 class="font-syne font-black text-3xl sm:text-5xl text-white tracking-tight uppercase">
+          SENSORY COCKTAILS & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonAcid via-brand-neonCyan to-brand-neonPurple">LATE-NIGHT BITES</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Crafted by world-champion mixologists with dry-ice smoke, botanical infusions, edible 24k gold, and umami midnight gastronomy.
+        </p>
+      </div>
+
+      <!-- Cocktails & Food Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Cocktail 1 -->
+        <div class="cocktail-card group bg-brand-card border border-brand-border rounded-3xl p-6 hover:border-brand-neonPink transition-all duration-300">
+          <div class="relative h-48 rounded-2xl overflow-hidden mb-5">
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" alt="Neon Velvet Smoke" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-black/80 text-brand-neonPink text-[10px] font-black uppercase border border-brand-neonPink/40">
+              Signature
+            </span>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-syne font-bold text-lg text-white">NEON VELVET SMOKE</h4>
+            <span class="font-syne font-bold text-brand-neonPink text-base">₹1,150</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">
+            Mezcal, dragon fruit reduction, clarified lime, lavender smoke bubble, and electric gold dust rim.
+          </p>
+          <div class="flex items-center gap-2 text-[10px] text-slate-500 font-semibold">
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">Smoky</span>
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">High Proof</span>
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">Visual Bubble</span>
+          </div>
+        </div>
+
+        <!-- Cocktail 2 -->
+        <div class="cocktail-card group bg-brand-card border border-brand-border rounded-3xl p-6 hover:border-brand-neonCyan transition-all duration-300">
+          <div class="relative h-48 rounded-2xl overflow-hidden mb-5">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Midnight Electric Lychee" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-black/80 text-brand-neonCyan text-[10px] font-black uppercase border border-brand-neonCyan/40">
+              Crowd Fav
+            </span>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-syne font-bold text-lg text-white">ELECTRIC LYCHEE</h4>
+            <span class="font-syne font-bold text-brand-neonCyan text-base">₹950</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">
+            Japanese Roku Gin, fresh lychee caviar, blue spirulina, tonic reduction, and buzzing Sichuan pepper tingles.
+          </p>
+          <div class="flex items-center gap-2 text-[10px] text-slate-500 font-semibold">
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">Floral</span>
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">Electric Tingle</span>
+          </div>
+        </div>
+
+        <!-- Food 1: Truffle Sliders -->
+        <div class="cocktail-card group bg-brand-card border border-brand-border rounded-3xl p-6 hover:border-brand-neonGold transition-all duration-300">
+          <div class="relative h-48 rounded-2xl overflow-hidden mb-5">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Truffle Wagyu Sliders" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-black/80 text-brand-neonGold text-[10px] font-black uppercase border border-brand-neonGold/40">
+              Chef Special
+            </span>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-syne font-bold text-lg text-white">TRUFFLE BRIOCHE SLIDERS</h4>
+            <span class="font-syne font-bold text-brand-neonGold text-base">₹850</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">
+            Charcoal brioche, black truffle aioli, aged cheddar melt, caramelized onions, served with parmesan fries.
+          </p>
+          <div class="flex items-center gap-2 text-[10px] text-slate-500 font-semibold">
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">Late Night Bite</span>
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">Savory Umami</span>
+          </div>
+        </div>
+
+        <!-- Food 2: Flaming Sushi Rolls -->
+        <div class="cocktail-card group bg-brand-card border border-brand-border rounded-3xl p-6 hover:border-brand-neonAcid transition-all duration-300">
+          <div class="relative h-48 rounded-2xl overflow-hidden mb-5">
+            <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80" alt="Flaming Dragon Roll" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-black/80 text-brand-neonAcid text-[10px] font-black uppercase border border-brand-neonAcid/40">
+              Flamed at Table
+            </span>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-syne font-bold text-lg text-white">FLAMING DRAGON ROLL</h4>
+            <span class="font-syne font-bold text-brand-neonAcid text-base">₹1,050</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">
+            Crispy tempura prawn / avocado, spicy sriracha tobiko, unagi glaze, torched live with cognac flame at table.
+          </p>
+          <div class="flex items-center gap-2 text-[10px] text-slate-500 font-semibold">
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">Live Torch</span>
+            <span class="px-2 py-0.5 rounded bg-brand-darker border border-brand-border">Crispy</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 10. THE VIP BLACK CARD & MEMBERSHIP TIERS (INTERACTIVE 3D TILT) -->
+  <!-- ========================================================================= -->
+  <section id="black-card" class="py-24 relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        
+        <!-- Left: Copy & Benefits -->
+        <div>
+          <div class="inline-flex items-center gap-2 text-brand-neonGold text-xs font-extrabold uppercase tracking-widest mb-3">
+            <i data-lucide="award" class="w-4 h-4"></i> BY APPLICATION & INVITATION ONLY
+          </div>
+          <h2 class="font-syne font-black text-4xl sm:text-5xl text-white tracking-tight uppercase leading-tight mb-6">
+            THE TO NIGHT <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonGold via-amber-200 to-yellow-500">OBSIDIAN BLACK CARD</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+            The definitive passkey to India's most coveted nightlife doors. Zero waiting, unrestricted backstage access, secret afterhours pass, and personal nightlife concierge.
+          </p>
+
+          <!-- Membership Perks List -->
+          <div class="space-y-4 mb-10">
+            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-brand-card/90 border border-brand-border">
+              <div class="w-9 h-9 rounded-xl bg-brand-neonGold/20 flex items-center justify-center text-brand-neonGold shrink-0">
+                <i data-lucide="door-open" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white">Guaranteed Zero-Queue Express Entry</div>
+                <div class="text-xs text-slate-400">Walk right past the rope at any To Night venue across Delhi, Mumbai, Goa, Bengaluru & Pune with +3 guests.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-brand-card/90 border border-brand-border">
+              <div class="w-9 h-9 rounded-xl bg-brand-neonPurple/20 flex items-center justify-center text-brand-neonPurple shrink-0">
+                <i data-lucide="lock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white">Secret Afterhours Access Pass</div>
+                <div class="text-xs text-slate-400">Automatic entry into undisclosed 3AM–7AM afterhours rooms with international headliners.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-brand-card/90 border border-brand-border">
+              <div class="w-9 h-9 rounded-xl bg-brand-neonCyan/20 flex items-center justify-center text-brand-neonCyan shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white">24/7 Dedicated WhatsApp Butler</div>
+                <div class="text-xs text-slate-400">Instant VIP table reservations, luxury chauffeur dispatches, and private villa bookings with a single text.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button id="apply-blackcard-btn" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-neonGold via-amber-400 to-yellow-600 text-brand-black font-syne font-black text-xs uppercase tracking-widest shadow-xl shadow-brand-neonGold/30 hover:scale-105 transition-all">
+              Apply for Black Card
+            </button>
+            <button class="open-tier-compare px-6 py-4 rounded-xl bg-brand-darker border border-brand-border text-slate-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all">
+              Compare Silver & Gold Tiers
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: 3D Holographic Interactive Tilt Black Card -->
+        <div class="flex justify-center perspective-1000">
+          <div id="hologram-card" class="relative w-full max-w-md h-64 sm:h-72 rounded-3xl p-8 bg-gradient-to-tr from-black via-zinc-950 to-neutral-900 border-2 border-brand-neonGold/70 shadow-[0_0_60px_rgba(255,184,0,0.3)] transition-transform duration-200 cursor-pointer flex flex-col justify-between overflow-hidden">
+            <!-- Hologram Sheen Overlay -->
+            <div id="hologram-sheen" class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full pointer-events-none transition-transform duration-700"></div>
+
+            <!-- Card Top Header -->
+            <div class="flex items-center justify-between relative z-10">
+              <div class="flex items-center gap-2">
+                <span class="font-syne font-black text-xl text-white tracking-wider">TO NIGHT</span>
+                <span class="px-2 py-0.5 rounded bg-brand-neonGold/30 text-brand-neonGold text-[9px] font-black uppercase border border-brand-neonGold/50">OBSIDIAN 18+</span>
+              </div>
+              <i data-lucide="nfc" class="w-6 h-6 text-brand-neonGold animate-pulse"></i>
+            </div>
+
+            <!-- Card Chip & Emblem -->
+            <div class="flex items-center justify-between relative z-10 my-auto">
+              <div class="w-12 h-9 rounded-lg bg-gradient-to-tr from-amber-400 via-yellow-200 to-amber-500 border border-yellow-600 shadow-inner flex items-center justify-center">
+                <div class="w-8 h-6 border border-amber-800/40 rounded"></div>
+              </div>
+              <span class="font-syne font-black text-3xl tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-brand-neonGold via-amber-100 to-brand-neonPink">
+                VIP ELITE
+              </span>
+            </div>
+
+            <!-- Card Bottom Details -->
+            <div class="flex items-end justify-between relative z-10">
+              <div>
+                <div class="text-[10px] text-slate-400 tracking-widest uppercase font-semibold">CARDHOLDER</div>
+                <div class="font-syne font-bold text-white tracking-wider text-sm sm:text-base">MEMBER #TN-8892</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-slate-400 tracking-widest uppercase font-semibold">ALL ACCESS PASS</div>
+                <div class="font-syne font-bold text-brand-neonGold text-xs">DELHI • MUMBAI • GOA • BLR • PUNE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 11. ATMOSPHERE & AFTERMOVIE GALLERY -->
+  <!-- ========================================================================= -->
+  <section id="atmosphere-gallery" class="py-24 relative z-10 bg-brand-darker/60 border-t border-brand-border/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 text-brand-neonPurple text-xs font-extrabold uppercase tracking-widest mb-2">
+          <i data-lucide="camera" class="w-4 h-4"></i> CAPTURED IN THE HEAT OF THE NIGHT
+        </div>
+        <h2 class="font-syne font-black text-3xl sm:text-5xl text-white tracking-tight uppercase">
+          AFTERMOVIES & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPurple via-brand-neonPink to-brand-neonCyan">NIGHTLIFE ENERGY</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Explore the sheer adrenaline, strobe lights, champagne showers, and international crowd euphoria.
+        </p>
+      </div>
+
+      <!-- Masonry Style Photo Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="gallery-item group relative h-64 md:h-80 rounded-3xl overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=800&q=80" alt="Club Crowd Energy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <span class="text-xs font-syne font-bold text-brand-neonPink uppercase">Laser Dome @ Goa</span>
+            <span class="text-[11px] text-slate-300">4,000+ Crowd Euphoria</span>
+          </div>
+        </div>
+
+        <div class="gallery-item group relative h-64 md:h-80 rounded-3xl overflow-hidden cursor-pointer md:translate-y-6">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="DJ Console Visuals" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <span class="text-xs font-syne font-bold text-brand-neonCyan uppercase">Headliner Drop @ Mumbai</span>
+            <span class="text-[11px] text-slate-300">Midnight Peak Set</span>
+          </div>
+        </div>
+
+        <div class="gallery-item group relative h-64 md:h-80 rounded-3xl overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Cold Sparkler Show" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <span class="text-xs font-syne font-bold text-brand-neonGold uppercase">Bottle Train @ Delhi</span>
+            <span class="text-[11px] text-slate-300">Dom Pérignon Celebration</span>
+          </div>
+        </div>
+
+        <div class="gallery-item group relative h-64 md:h-80 rounded-3xl overflow-hidden cursor-pointer md:translate-y-6">
+          <img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?auto=format&fit=crop&w=800&q=80" alt="Rooftop Skyline Party" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <span class="text-xs font-syne font-bold text-brand-neonAcid uppercase">Rooftop Sundowner @ BLR</span>
+            <span class="text-[11px] text-slate-300">Skyline Melodic Session</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 12. NIGHTLIFE SAFETY & 18+ RESPONSIBLE CULTURE PLEDGE -->
+  <!-- ========================================================================= -->
+  <section class="py-20 relative z-10 bg-brand-black border-y border-brand-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-r from-brand-card via-brand-darker to-brand-card border border-brand-border rounded-3xl p-8 sm:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+          
+          <div class="flex flex-col items-center md:items-start">
+            <div class="w-12 h-12 rounded-2xl bg-brand-neonPink/20 flex items-center justify-center text-brand-neonPink mb-4">
+              <i data-lucide="id-card" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-syne font-bold text-lg text-white mb-1">STRICT 18+ AGE VERIFICATION</h4>
+            <p class="text-xs text-slate-400">
+              Original government ID (Aadhaar, Passport, DL) mandatory at door. Zero exceptions for underage admission.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-center md:items-start">
+            <div class="w-12 h-12 rounded-2xl bg-brand-neonCyan/20 flex items-center justify-center text-brand-neonCyan mb-4">
+              <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-syne font-bold text-lg text-white mb-1">SAFE NIGHT PROTOCOL ("ANGELA")</h4>
+            <p class="text-xs text-slate-400">
+              Zero-harassment policy. Need assistance? Order "Angela" at any bar for discreet security escort to your car.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-center md:items-start">
+            <div class="w-12 h-12 rounded-2xl bg-brand-neonAcid/20 flex items-center justify-center text-brand-neonAcid mb-4">
+              <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-syne font-bold text-lg text-white mb-1">DESIGNATED DRIVER & WATER</h4>
+            <p class="text-xs text-slate-400">
+              Complimentary non-alcoholic beverages for designated drivers and hydration hydration stations across all venues.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 13. FREQUENTLY ASKED QUESTIONS (FAQ ACCORDION) -->
+  <!-- ========================================================================= -->
+  <section class="py-24 relative z-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 text-brand-neonCyan text-xs font-extrabold uppercase tracking-widest mb-2">
+          <i data-lucide="help-circle" class="w-4 h-4"></i> KNOW BEFORE YOU ARRIVE
+        </div>
+        <h2 class="font-syne font-black text-3xl sm:text-4xl text-white tracking-tight uppercase">
+          NIGHTCLUB ENTRY & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonCyan to-brand-neonPink">VIP POLICIES</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-brand-card border border-brand-border rounded-2xl p-6 cursor-pointer transition-all">
+          <div class="flex items-center justify-between">
+            <h4 class="font-syne font-bold text-base text-white">What is the dress code across To Night venues?</h4>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+          </div>
+          <div class="faq-answer hidden mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-brand-border/60 pt-4">
+            We operate a <strong>Glamorous & High-End Nightlife Attire</strong> policy. Smart casuals, club chic, designer streetwear, and formal evening wear are welcomed. Open slippers, flip-flops, sportswear shorts, and athletic jerseys are strictly restricted at the door.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-brand-card border border-brand-border rounded-2xl p-6 cursor-pointer transition-all">
+          <div class="flex items-center justify-between">
+            <h4 class="font-syne font-bold text-base text-white">Are stags allowed, and what are couple entry rules?</h4>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+          </div>
+          <div class="faq-answer hidden mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-brand-border/60 pt-4">
+            Couples and mixed groups enjoy priority guestlist entry before 11:00 PM. Male stags are permitted subject to door discretion and must pre-book a minimum full cover pass or VIP table reservation.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-brand-card border border-brand-border rounded-2xl p-6 cursor-pointer transition-all">
+          <div class="flex items-center justify-between">
+            <h4 class="font-syne font-bold text-base text-white">How do table minimum spends and bottle redemption work?</h4>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+          </div>
+          <div class="faq-answer hidden mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-brand-border/60 pt-4">
+            100% of your Table Minimum Spend is credited toward your on-table order of bottles, signature cocktails, gourmet dining, and shisha. If your order exceeds the minimum spend, the difference is settled on your final bill.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-brand-card border border-brand-border rounded-2xl p-6 cursor-pointer transition-all">
+          <div class="flex items-center justify-between">
+            <h4 class="font-syne font-bold text-base text-white">What ID proof is mandatory for 18+ verification?</h4>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+          </div>
+          <div class="faq-answer hidden mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-brand-border/60 pt-4">
+            Original physical Government IDs (Aadhaar Card, Passport, Driver's License, or Voter ID) with clear date of birth are required. DigiLocker is accepted. Photos of IDs on phones are subject to secondary verification.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 14. FOOTER & WHATSAPP VIP CLUB -->
+  <!-- ========================================================================= -->
+  
+  <!-- ========================================================================= -->
+  <!-- 13.5 NIGHTLIFE BLOGS & INSIDER EDITORIAL JOURNAL -->
+  <!-- ========================================================================= -->
+  <section id="blogs" class="py-24 relative z-10 bg-brand-black/90 border-t border-brand-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-brand-neonCyan text-xs font-extrabold uppercase tracking-widest mb-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-brand-neonPink"></i> THE TO NIGHT CHRONICLES & GUIDES
+          </div>
+          <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase">
+            NIGHTLIFE <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan">BLOGS & JOURNAL</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+            Curated clubbing guides, electronic music movements, VIP table secrets, and party blueprints from our resident DJs and curators. Click any blog to read the full story.
+          </p>
+        </div>
+
+        <!-- Blog Category Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <button data-filter-category="all" class="blog-filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-neonCyan bg-brand-neonCyan/20 text-white transition-all whitespace-nowrap">
+            All Articles
+          </button>
+          <button data-filter-category="VIP & Tables" class="blog-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-darker text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            VIP & Bottle Service
+          </button>
+          <button data-filter-category="Music & DJs" class="blog-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-darker text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            Music & DJs
+          </button>
+          <button data-filter-category="Party Planning" class="blog-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-darker text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            Celebrations
+          </button>
+          <button data-filter-category="Door & Dress Code" class="blog-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-brand-border bg-brand-darker text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            Door & Style
+          </button>
+        </div>
+      </div>
+
+      <!-- Blog Cards Grid (6 Rich Interactive Cards) -->
+      <div id="blogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Blog Card 1 -->
+        <article class="blog-card-item blog-card-clickable group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonGold/60 transition-all duration-500 hover:shadow-[0_0_35px_rgba(255,184,0,0.2)] cursor-pointer flex flex-col justify-between" data-category="VIP & Tables" data-blog-id="1">
+          <div>
+            <div class="relative h-60 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=800&q=80" alt="VIP Table Bottle Service Guide" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+              
+              <span class="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full border text-brand-neonGold border-brand-neonGold/40 bg-brand-black/80 backdrop-blur-md uppercase tracking-wider">
+                VIP & Tables
+              </span>
+              <span class="absolute top-4 right-4 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-black/80 border border-white/20 text-slate-300">
+                5 Min Read
+              </span>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                <span>By Naveen Narayan</span>
+                <span>â€¢</span>
+                <span>Nov 2026</span>
+              </div>
+              <h3 class="font-syne font-black text-xl text-white group-hover:text-brand-neonGold transition-colors line-clamp-2">
+                The Ultimate VIP Table & Bottle Service Etiquette Guide for 2026
+              </h3>
+              <p class="text-xs text-slate-400 mt-3 line-clamp-3 leading-relaxed">
+                Everything you need to know about table minimum spends, express queue bypass, bottle sparkler train presentations, and unlocking pure luxury.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 border-t border-brand-border/60 flex items-center justify-between text-xs">
+            <span class="text-brand-neonGold font-bold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              Read Full Story <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-slate-500 text-[11px]">Click to open</span>
+          </div>
+        </article>
+
+        <!-- Blog Card 2 -->
+        <article class="blog-card-item blog-card-clickable group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonPink/60 transition-all duration-500 hover:shadow-[0_0_35px_rgba(255,0,127,0.2)] cursor-pointer flex flex-col justify-between" data-category="Music & DJs" data-blog-id="2">
+          <div>
+            <div class="relative h-60 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Melodic Techno Movement in India" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+              
+              <span class="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full border text-brand-neonPink border-brand-neonPink/40 bg-brand-black/80 backdrop-blur-md uppercase tracking-wider">
+                Music & DJs
+              </span>
+              <span class="absolute top-4 right-4 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-black/80 border border-white/20 text-slate-300">
+                6 Min Read
+              </span>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                <span>By DJ Valentina</span>
+                <span>â€¢</span>
+                <span>Nov 2026</span>
+              </div>
+              <h3 class="font-syne font-black text-xl text-white group-hover:text-brand-neonPink transition-colors line-clamp-2">
+                The Rise of Melodic Techno & Electronic Culture Across Metro India
+              </h3>
+              <p class="text-xs text-slate-400 mt-3 line-clamp-3 leading-relaxed">
+                From Berlin undergrounds to superclubs in Delhi, Mumbai, and Goa: how custom acoustics and 360Â° laser prisms redefined India's dance scene.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 border-t border-brand-border/60 flex items-center justify-between text-xs">
+            <span class="text-brand-neonPink font-bold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              Read Full Story <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-slate-500 text-[11px]">Click to open</span>
+          </div>
+        </article>
+
+        <!-- Blog Card 3 -->
+        <article class="blog-card-item blog-card-clickable group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonPurple/60 transition-all duration-500 hover:shadow-[0_0_35px_rgba(176,38,255,0.2)] cursor-pointer flex flex-col justify-between" data-category="Party Planning" data-blog-id="3">
+          <div>
+            <div class="relative h-60 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="18+ Birthday Party Planning" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+              
+              <span class="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full border text-brand-neonPurple border-brand-neonPurple/40 bg-brand-black/80 backdrop-blur-md uppercase tracking-wider">
+                Celebrations
+              </span>
+              <span class="absolute top-4 right-4 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-black/80 border border-white/20 text-slate-300">
+                4 Min Read
+              </span>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                <span>By Celebrations Team</span>
+                <span>â€¢</span>
+                <span>Nov 2026</span>
+              </div>
+              <h3 class="font-syne font-black text-xl text-white group-hover:text-brand-neonPurple transition-colors line-clamp-2">
+                Planning an 18+ Milestone Birthday: Sparklers, LED Screens & Squad Takeovers
+              </h3>
+              <p class="text-xs text-slate-400 mt-3 line-clamp-3 leading-relaxed">
+                The ultimate blueprint for 18th, 21st, and landmark birthday parties. Custom video board shoutouts, bottle presentations, and dedicated hosts.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 border-t border-brand-border/60 flex items-center justify-between text-xs">
+            <span class="text-brand-neonPurple font-bold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              Read Full Story <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-slate-500 text-[11px]">Click to open</span>
+          </div>
+        </article>
+
+        <!-- Blog Card 4 -->
+        <article class="blog-card-item blog-card-clickable group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonCyan/60 transition-all duration-500 hover:shadow-[0_0_35px_rgba(0,240,255,0.2)] cursor-pointer flex flex-col justify-between" data-category="Door & Dress Code" data-blog-id="4">
+          <div>
+            <div class="relative h-60 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Club Dress Code & Door Rules" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+              
+              <span class="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full border text-brand-neonCyan border-brand-neonCyan/40 bg-brand-black/80 backdrop-blur-md uppercase tracking-wider">
+                Door & Style
+              </span>
+              <span class="absolute top-4 right-4 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-black/80 border border-white/20 text-slate-300">
+                4 Min Read
+              </span>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                <span>By Door Captain Team</span>
+                <span>â€¢</span>
+                <span>Nov 2026</span>
+              </div>
+              <h3 class="font-syne font-black text-xl text-white group-hover:text-brand-neonCyan transition-colors line-clamp-2">
+                Decoding the Velvet Rope: Dress Codes, 18+ ID Rules & Door Etiquette
+              </h3>
+              <p class="text-xs text-slate-400 mt-3 line-clamp-3 leading-relaxed">
+                The insider guide to smooth entry. Accepted physical IDs, dress code do's and don'ts, stag regulations, and our zero-tolerance safety pledge.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 border-t border-brand-border/60 flex items-center justify-between text-xs">
+            <span class="text-brand-neonCyan font-bold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              Read Full Story <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-slate-500 text-[11px]">Click to open</span>
+          </div>
+        </article>
+
+        <!-- Blog Card 5 -->
+        <article class="blog-card-item blog-card-clickable group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonAcid/60 transition-all duration-500 hover:shadow-[0_0_35px_rgba(16,255,160,0.2)] cursor-pointer flex flex-col justify-between" data-category="Themed Events" data-blog-id="5">
+          <div>
+            <div class="relative h-60 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=800&q=80" alt="Bikini Party & Pool Deck Atmosphere" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+              
+              <span class="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full border text-brand-neonAcid border-brand-neonAcid/40 bg-brand-black/80 backdrop-blur-md uppercase tracking-wider">
+                Themed Events
+              </span>
+              <span class="absolute top-4 right-4 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-black/80 border border-white/20 text-slate-300">
+                5 Min Read
+              </span>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                <span>By Oasis Pool Club Host</span>
+                <span>â€¢</span>
+                <span>Nov 2026</span>
+              </div>
+              <h3 class="font-syne font-black text-xl text-white group-hover:text-brand-neonAcid transition-colors line-clamp-2">
+                Bikini Party & Pool Deck Sundowners: Transitioning from Day into Midnight Euphoria
+              </h3>
+              <p class="text-xs text-slate-400 mt-3 line-clamp-3 leading-relaxed">
+                Step inside our legendary 18+ Bikini Parties. Sunset acoustic percussions, poolside cabanas, tropical mixology, and late-night foam euphoria.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 border-t border-brand-border/60 flex items-center justify-between text-xs">
+            <span class="text-brand-neonAcid font-bold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              Read Full Story <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-slate-500 text-[11px]">Click to open</span>
+          </div>
+        </article>
+
+        <!-- Blog Card 6 -->
+        <article class="blog-card-item blog-card-clickable group relative bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-brand-neonGold/60 transition-all duration-500 hover:shadow-[0_0_35px_rgba(255,184,0,0.2)] cursor-pointer flex flex-col justify-between" data-category="Mixology & Food" data-blog-id="6">
+          <div>
+            <div class="relative h-60 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" alt="Smoked Agave & Molecular Mixology" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+              
+              <span class="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full border text-brand-neonGold border-brand-neonGold/40 bg-brand-black/80 backdrop-blur-md uppercase tracking-wider">
+                Mixology & Food
+              </span>
+              <span class="absolute top-4 right-4 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-black/80 border border-white/20 text-slate-300">
+                4 Min Read
+              </span>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                <span>By Master Mixologist</span>
+                <span>â€¢</span>
+                <span>Nov 2026</span>
+              </div>
+              <h3 class="font-syne font-black text-xl text-white group-hover:text-brand-neonGold transition-colors line-clamp-2">
+                Liquid Alchemy: Inside To Night's Smoked Agave & Molecular Mixology Lab
+              </h3>
+              <p class="text-xs text-slate-400 mt-3 line-clamp-3 leading-relaxed">
+                Nitro-infused botanicals, artisanal tequila flights, and late-night chef-crafted culinary sliders served fresh until 4:00 AM.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 border-t border-brand-border/60 flex items-center justify-between text-xs">
+            <span class="text-brand-neonGold font-bold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              Read Full Story <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-slate-500 text-[11px]">Click to open</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Bottom Blog Banner with WhatsApp CTA -->
+      <div class="mt-16 p-8 rounded-3xl bg-gradient-to-r from-brand-darker via-brand-card to-brand-darker border border-brand-border flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-brand-neonPink/20 flex items-center justify-center text-brand-neonPink shrink-0">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-syne font-bold text-lg text-white">Have a specific night in mind or custom request?</h4>
+            <p class="text-xs text-slate-400 mt-1">Host Naveen Narayan is available 24/7 on WhatsApp for instant reservations and curated nightlife advice.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0 w-full md:w-auto">
+          <a href="https://wa.me/916394775434?text=Hi%20Naveen%2C%20I%20have%20an%20enquiry%20for%20To%20Night%20in%20[City]" target="_blank" rel="noopener" class="w-full md:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan text-white font-syne font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-brand-neonPink/30">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp 6394775434
+          </a>
+          <a href="tel:6394775434" class="px-5 py-3.5 rounded-xl bg-brand-darker border border-brand-border hover:border-brand-neonCyan text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4 text-brand-neonCyan"></i> Call 6394775434
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="contact" class="bg-brand-card/95 border-t border-brand-border/80 pt-16 pb-12 relative z-10 text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Newsletter & WhatsApp VIP Drop -->
+      <div class="bg-gradient-to-r from-brand-darker via-brand-card to-brand-darker border border-brand-neonPurple/40 rounded-3xl p-8 sm:p-12 mb-16 text-center max-w-4xl mx-auto shadow-2xl">
+        <div class="inline-flex items-center gap-2 text-brand-neonPink text-xs font-bold uppercase tracking-widest mb-2">
+          <i data-lucide="zap" class="w-4 h-4"></i> BE FIRST ON THE SECRET GUESTLIST
+        </div>
+        <h3 class="font-syne font-black text-2xl sm:text-4xl text-white uppercase mb-3">
+          JOIN THE TO NIGHT VIP WHATSAPP CLUB
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-8">
+          Get weekly secret DJ drops, free couple pass coupons, flash table upgrades, and invite-only afterparties across your city.
+        </p>
+
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="tel" placeholder="Enter your WhatsApp number (+91)" required class="px-5 py-3.5 rounded-xl bg-brand-darker border border-brand-border text-white text-sm focus:outline-none focus:border-brand-neonPink w-full">
+          <button type="submit" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan text-white font-syne font-bold text-xs uppercase tracking-wider shrink-0 shadow-lg hover:scale-105 transition-all">
+            Join VIP Drops
+          </button>
+        </form>
+        <div id="newsletter-success" class="hidden text-xs text-brand-neonAcid font-bold mt-3">
+          🎉 Welcome to the inner circle! We've sent tonight's secret guestlist password to your WhatsApp.
+        </div>
+      </div>
+
+      <!-- Main Footer Links Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-10 pb-12 border-b border-brand-border/60">
+        
+        <!-- Col 1: Brand Info -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-neonPink to-brand-neonCyan p-[1px]">
+              <div class="w-full h-full bg-brand-black rounded-xl flex items-center justify-center font-syne font-black text-white">TN</div>
+            </div>
+            <span class="font-syne font-black text-2xl text-white">TO NIGHT</span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm mb-6 leading-relaxed">
+            India's most electrifying 18+ nightlife, clubbing, and late-night entertainment brand. Transforming nighttime culture across Delhi NCR, Mumbai, Goa, Bengaluru & Pune.
+          </p>
+          <div class="flex items-center gap-4 text-slate-400">
+            <a href="#" class="w-9 h-9 rounded-xl bg-brand-darker border border-brand-border flex items-center justify-center hover:text-brand-neonPink hover:border-brand-neonPink transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-brand-darker border border-brand-border flex items-center justify-center hover:text-brand-neonCyan hover:border-brand-neonCyan transition-colors"><i data-lucide="music-2" class="w-4 h-4"></i></a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-brand-darker border border-brand-border flex items-center justify-center hover:text-brand-neonAcid hover:border-brand-neonAcid transition-colors"><i data-lucide="phone" class="w-4 h-4"></i></a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-brand-darker border border-brand-border flex items-center justify-center hover:text-brand-neonGold hover:border-brand-neonGold transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Metro Cities -->
+        <div>
+          <h4 class="font-syne font-bold text-sm text-white uppercase tracking-wider mb-4">Destinations</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#experiences" class="hover:text-brand-neonPink transition-colors">Delhi NCR (Aerocity & HKV)</a></li>
+            <li><a href="#experiences" class="hover:text-brand-neonPurple transition-colors">Mumbai (Lower Parel & Bandra)</a></li>
+            <li><a href="#experiences" class="hover:text-brand-neonCyan transition-colors">Goa (Vagator & Anjuna)</a></li>
+            <li><a href="#experiences" class="hover:text-brand-neonGold transition-colors">Bengaluru (Indiranagar & UB City)</a></li>
+            <li><a href="#experiences" class="hover:text-brand-neonAcid transition-colors">Pune (Koregaon Park & Baner)</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Experiences -->
+        <div>
+          <h4 class="font-syne font-bold text-sm text-white uppercase tracking-wider mb-4">Experiences</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#events" class="hover:text-brand-neonPink transition-colors">DJ Concerts & Festivals</a></li>
+            <li><a href="#vip-tables" class="hover:text-brand-neonGold transition-colors">VIP Cabanas & Bottle Service</a></li>
+            <li><a href="#night-services" class="hover:text-brand-neonCyan transition-colors">Safe Night Chauffeur</a></li>
+            <li><a href="#night-services" class="hover:text-brand-neonPurple transition-colors">After-Party Pool Villas</a></li>
+            <li><a href="#black-card" class="hover:text-brand-neonGold transition-colors">Obsidian Black Card</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Concierge & Safety -->
+        <div>
+          <h4 class="font-syne font-bold text-sm text-white uppercase tracking-wider mb-4">VIP Desk</h4>
+          <ul class="space-y-2 text-xs">
+            <li class="text-white font-semibold">📞 +91 6394775434</li>
+            <li class="text-white font-semibold">💬 WhatsApp VIP Desk</li>
+            <li class="text-slate-400">✉️ concierge@tonightclub.in</li>
+            <li class="pt-2 text-brand-neonPink font-bold">18+ Strict Policy Enforced</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright & Disclaimer -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>
+          © 2026 TO NIGHT ENTERTAINMENT GROUP. ALL RIGHTS RESERVED. (18+ ONLY)
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-slate-400">Terms of Entry</a>
+          <a href="#" class="hover:text-slate-400">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-400">Responsible Nightlife</a>
+          <a href="#" class="hover:text-slate-400">Venue Safety Pledge</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: INSTANT TICKET BOOKING & DIGITAL VIP PASS GENERATOR -->
+  <!-- ========================================================================= -->
+  <div id="ticket-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl hidden transition-all">
+    <div class="relative w-full max-w-xl mx-4 bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button id="close-ticket-modal" class="absolute top-5 right-5 p-2 rounded-xl bg-brand-darker text-slate-400 hover:text-white border border-brand-border">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modal-step-form">
+        <div class="flex items-center gap-2 text-brand-neonPink text-xs font-bold uppercase tracking-wider mb-2">
+          <i data-lucide="ticket" class="w-4 h-4"></i> INSTANT TICKET PASS CHECKOUT
+        </div>
+        <h3 id="modal-event-title" class="font-syne font-black text-2xl text-white mb-1">CYBERPUNK NEON NOIR</h3>
+        <p id="modal-event-subtitle" class="text-xs text-slate-400 mb-6">Aerocity, Delhi • 10:00 PM Onwards</p>
+
+        <form id="checkout-form" class="space-y-4 text-xs">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1 uppercase tracking-wider">Full Name (Matching 18+ ID)</label>
+            <input type="text" id="pass-name" required placeholder="e.g. Aryan Sharma" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-brand-border text-white focus:outline-none focus:border-brand-neonPink">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1 uppercase tracking-wider">Phone / WhatsApp</label>
+              <input type="tel" id="pass-phone" required placeholder="+91 6394775434" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-brand-border text-white focus:outline-none focus:border-brand-neonPink">
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1 uppercase tracking-wider">Age (Must be 18+)</label>
+              <input type="number" id="pass-age" min="18" max="99" value="22" required class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-brand-border text-white focus:outline-none focus:border-brand-neonPink">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1 uppercase tracking-wider">Pass Type</label>
+              <select id="pass-type" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-brand-border text-white focus:outline-none focus:border-brand-neonPink">
+                <option value="couple">Couple Entry (Full Cover)</option>
+                <option value="female">Female Stag (Guestlist Free)</option>
+                <option value="stag">Male Stag (Cover Charge)</option>
+                <option value="backstage">VIP Backstage All-Access</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1 uppercase tracking-wider">Number of Guests</label>
+              <input type="number" id="pass-guests" min="1" max="10" value="2" required class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-brand-border text-white focus:outline-none focus:border-brand-neonPink">
+            </div>
+          </div>
+
+          <!-- Promo Code -->
+          <div class="flex gap-2">
+            <input type="text" id="promo-code" placeholder="Promo code (e.g. TONIGHTVIP)" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-brand-border text-white uppercase focus:outline-none focus:border-brand-neonCyan">
+            <button type="button" id="apply-promo-btn" class="px-4 py-3 rounded-xl bg-brand-darker border border-brand-border hover:border-brand-neonCyan text-brand-neonCyan font-bold uppercase shrink-0">
+              Apply
+            </button>
+          </div>
+
+          <!-- Price Summary Box -->
+          <div class="p-4 rounded-2xl bg-brand-darker border border-brand-border space-y-1 text-slate-300">
+            <div class="flex justify-between">
+              <span>Pass Base Price:</span>
+              <span id="summary-base-price" class="font-bold text-white">₹1,999</span>
+            </div>
+            <div class="flex justify-between text-brand-neonAcid">
+              <span>VIP Club Discount:</span>
+              <span id="summary-discount">-₹200</span>
+            </div>
+            <div class="flex justify-between text-sm font-syne font-black text-white pt-2 border-t border-brand-border/60">
+              <span>Total Payable:</span>
+              <span id="summary-total-price" class="text-brand-neonPink text-base">₹1,799</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-neonPink via-brand-neonPurple to-brand-neonCyan text-white font-syne font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-brand-neonPink/30 hover:scale-[1.02] transition-all">
+            Confirm Booking & Generate Digital VIP Pass
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Generated Digital VIP Pass with QR -->
+      <div id="modal-step-pass" class="hidden text-center">
+        <div class="w-12 h-12 rounded-full bg-brand-neonAcid/20 text-brand-neonAcid flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="check-circle" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-syne font-black text-2xl text-white mb-1">PASS CONFIRMED!</h3>
+        <p class="text-xs text-slate-400 mb-6">Show this glowing QR Pass & your physical 18+ ID at the VIP entry desk.</p>
+
+        <!-- Pass Graphic Card -->
+        <div class="bg-gradient-to-b from-brand-black via-brand-darker to-brand-black border-2 border-brand-neonPink rounded-3xl p-6 shadow-[0_0_40px_rgba(255,0,127,0.3)] mb-6 text-left relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-brand-border/60 pb-3 mb-4">
+            <div>
+              <span class="font-syne font-black text-lg text-white">TO NIGHT VIP PASS</span>
+              <div id="pass-display-id" class="text-[10px] text-brand-neonCyan font-mono">PASS #TN-2026-9812</div>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-brand-neonPink/20 text-brand-neonPink text-[10px] font-black uppercase border border-brand-neonPink/40">
+              18+ VERIFIED
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-4 text-xs">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Guest Name</div>
+              <div id="pass-display-name" class="font-bold text-white">Aryan Sharma</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Venue & City</div>
+              <div id="pass-display-venue" class="font-bold text-brand-neonCyan">To Night Aerocity (Delhi)</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Date & Timing</div>
+              <div class="font-bold text-white">Tonight • 10:00 PM</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Guests Entry</div>
+              <div id="pass-display-guests" class="font-bold text-brand-neonAcid">2 Persons (Couple Pass)</div>
+            </div>
+          </div>
+
+          <!-- QR Code Container -->
+          <div class="flex justify-center p-4 bg-white rounded-2xl w-40 h-40 mx-auto my-3 shadow-md" id="qrcode-container"></div>
+          <div class="text-center text-[10px] text-slate-400 uppercase tracking-widest mt-1">Scan at Door for VIP Entry</div>
+        </div>
+
+        <div class="flex gap-3">
+          <button id="download-pass-btn" class="w-full py-3.5 rounded-xl bg-brand-darker border border-brand-border text-white text-xs font-bold uppercase tracking-wider hover:border-brand-neonCyan">
+            Save Pass Image
+          </button>
+          <button id="finish-pass-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-neonPink to-brand-neonPurple text-white text-xs font-bold uppercase tracking-wider">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- JavaScript Main Application Logic -->
+  <script src="app.js"></script>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: INTERACTIVE NIGHTLIFE BLOG READER ("CLICKABLE & OPEN TO READ") -->
+  <!-- ========================================================================= -->
+  <div id="blog-reader-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-2xl hidden transition-all duration-300">
+    <div class="relative w-full max-w-4xl mx-4 bg-brand-card/95 border border-brand-neonPurple/50 rounded-3xl p-6 sm:p-10 shadow-[0_0_60px_rgba(176,38,255,0.25)] max-h-[90vh] overflow-y-auto text-left">
+      
+      <!-- Close Button -->
+      <button id="close-blog-modal" aria-label="Close Blog Reader" class="sticky top-0 float-right z-20 p-2.5 rounded-2xl bg-brand-darker text-slate-300 hover:text-white border border-brand-border hover:border-brand-neonPink transition-all shadow-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Dynamic Article Container -->
+      <div id="blog-modal-dynamic-content">
+        <!-- Injected dynamically by app.js when any blog card is clicked -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Action Bottom Bar -->
+  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-brand-black/95 border-t border-brand-border px-4 py-2.5 flex items-center gap-2 backdrop-blur-xl">
+    <a href="#vip-tables" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-brand-neonPink to-brand-neonPurple text-white text-center font-syne font-bold text-xs uppercase tracking-wider shadow-md shadow-brand-neonPink/30">
+      Book VIP Table
+    </a>
+    <a href="https://wa.me/916394775434?text=Hi%20Naveen%2C%20I%20want%20to%20enquire%20about%20To%20Night%20in%20[City]" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-xl bg-[#25D366] text-[#08080C] text-center font-syne font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md">
+      <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+    </a>
+    <a href="tel:6394775434" class="p-2.5 rounded-xl bg-brand-darker border border-brand-border text-brand-neonCyan flex items-center justify-center" aria-label="Call VIP Concierge">
+      <i data-lucide="phone" class="w-4 h-4"></i>
+    </a>
+  </div>
+
+</body>
+</html>

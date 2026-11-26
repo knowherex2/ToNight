@@ -1,0 +1,1172 @@
+/* ==========================================================================
+   TO NIGHT — Master Stylesheet
+   Architecture: Global Layer + Navigation + Components + Homepage Styles
+   Design System: Space Grotesk + Inter | Midnight Black + Electric Purple
+   Mobile-First: Base styles define mobile; media queries progressively enhance desktop.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Google Fonts Import
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   2. CSS Custom Properties (Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* --- Colour Palette --- */
+  --color-primary: #0B0B0F;        /* Midnight Black — Background base */
+  --color-accent: #A855F7;         /* Electric Purple — CTAs, active states, highlights */
+  --color-accent-hover: #9333EA;   /* Electric Purple Hover */
+  --color-text-light: #F5F5F5;     /* Soft White — Primary headings & titles */
+  --color-neutral-1: #18181F;      /* Charcoal — Cards, surfaces & form inputs */
+  --color-neutral-2: #A1A1AA;      /* Slate Grey — Body text, metadata & placeholders */
+  
+  --color-border: #272732;         /* Subtle Charcoal Border */
+  --color-border-hover: #3F3F4E;   /* Input/Card Border Hover */
+  --color-whatsapp: #25D366;       /* WhatsApp Brand Green */
+  --color-success: #10FFA0;        /* Emerald Green / Live indicators */
+  
+  /* --- Typography Fonts --- */
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* --- Font Size Scale (Mobile Base) --- */
+  --font-size-h1: 36px;
+  --font-size-h2: 28px;
+  --font-size-h3: 22px;
+  --font-size-h4: 16px;
+  --font-size-body: 15px;
+  --font-size-small: 12px;
+  --font-size-btn: 13px;
+
+  /* --- Line Heights --- */
+  --line-height-tight: 1.15;
+  --line-height-heading: 1.25;
+  --line-height-body: 1.6;
+
+  /* --- Spacing Scale (4px Multiples) --- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+
+  /* --- Radii --- */
+  --radius-sm: 6px;
+  --radius-btn: 10px;
+  --radius-card: 14px;
+  --radius-input: 10px;
+  --radius-full: 9999px;
+
+  /* --- Shadows & Glows --- */
+  --glow-purple: 0 0 20px rgba(168, 85, 247, 0.35);
+  --glow-purple-lg: 0 0 35px rgba(168, 85, 247, 0.55);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  /* --- Container & Transitions --- */
+  --container-max: 1200px;
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Desktop Font Size Scale Enhancements --- */
+@media (min-width: 768px) {
+  :root {
+    --font-size-h1: 48px;
+    --font-size-h2: 36px;
+    --font-size-h3: 26px;
+    --font-size-h4: 18px;
+    --font-size-body: 16px;
+    --font-size-small: 13px;
+    --font-size-btn: 14px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Modern CSS Reset
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--color-primary);
+}
+
+body {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Base Typography
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-text-light);
+  letter-spacing: -0.02em;
+  line-height: var(--line-height-tight);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+}
+
+p {
+  color: var(--color-neutral-2);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+small, .small-text {
+  font-size: var(--font-size-small);
+  color: var(--color-neutral-2);
+}
+
+strong, b {
+  font-weight: 600;
+  color: var(--color-text-light);
+}
+
+.text-purple { color: var(--color-accent); }
+.text-white { color: var(--color-text-light); }
+.text-muted { color: var(--color-neutral-2); }
+.text-center { text-align: center; }
+
+.gradient-text-purple {
+  background: linear-gradient(135deg, #FFFFFF 20%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   5. Container & Layout Foundations
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--space-24);
+    padding-right: var(--space-24);
+  }
+}
+
+.section-py {
+  padding-top: var(--space-64);
+  padding-bottom: var(--space-64);
+}
+
+@media (min-width: 1024px) {
+  .section-py {
+    padding-top: var(--space-96);
+    padding-bottom: var(--space-96);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Button Styles
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--font-size-btn);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-smooth);
+  text-align: center;
+  min-height: 44px;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .btn {
+    min-height: 48px;
+  }
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  box-shadow: 0 4px 18px rgba(168, 85, 247, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-purple-lg);
+  color: #FFFFFF;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--color-neutral-1);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-light);
+}
+
+.btn-secondary:hover {
+  background-color: #20202B;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-whatsapp {
+  background-color: var(--color-whatsapp);
+  color: #0B0B0F;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp:hover {
+  background-color: #20BA5A;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.5);
+  color: #0B0B0F;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   7. Form Field Styles
+   -------------------------------------------------------------------------- */
+.form-group {
+  margin-bottom: var(--space-24);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-light);
+  margin-bottom: var(--space-8);
+  letter-spacing: 0.02em;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background-color: var(--color-neutral-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  padding: var(--space-12) var(--space-16);
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  min-height: 48px;
+}
+
+.form-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #71717A;
+}
+
+.form-input:hover,
+.form-select:hover,
+.form-textarea:hover {
+  border-color: var(--color-border-hover);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A1A1AA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-16) center;
+  padding-right: var(--space-48);
+}
+
+/* Form Validation States */
+.form-input.is-invalid,
+.form-select.is-invalid,
+.form-textarea.is-invalid {
+  border-color: #FF5376 !important;
+  box-shadow: 0 0 0 3px rgba(255, 83, 118, 0.25) !important;
+}
+
+.form-error-msg {
+  display: none;
+  font-size: 12px;
+  color: #FF5376;
+  font-weight: 500;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.form-error-msg.visible {
+  display: block;
+}
+
+/* Form Success Banner */
+.form-success-banner {
+  display: none;
+  background: rgba(16, 255, 160, 0.12);
+  border: 1px solid #10FFA0;
+  border-radius: var(--radius-input);
+  padding: var(--space-16) var(--space-24);
+  margin-bottom: var(--space-24);
+  color: #FFFFFF;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.form-success-banner.visible {
+  display: block;
+}
+
+.form-success-banner strong {
+  color: #10FFA0;
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+/* 18+ Form Disclaimer */
+.form-disclaimer-18 {
+  font-size: 12px;
+  color: var(--color-neutral-2);
+  margin-top: var(--space-16);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Contact Person Card */
+.contact-person-card {
+  background: var(--color-neutral-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-24);
+  margin-top: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.contact-person-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.contact-person-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: rgba(168, 85, 247, 0.2);
+  border: 1px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.contact-btn-group {
+  display: flex;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.contact-btn-group .btn {
+  flex: 1;
+  min-width: 130px;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Header, Navigation & Mobile Drawer (Fixes Mobile Nav Bug)
+   -------------------------------------------------------------------------- */
+.age-banner {
+  background: rgba(168, 85, 247, 0.1);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+  padding: var(--space-8) var(--space-16);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 11, 15, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #FFFFFF;
+  font-size: 16px;
+  box-shadow: var(--glow-purple);
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light);
+}
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-neutral-2);
+  font-weight: 600;
+  display: block;
+}
+
+.nav-menu {
+  display: none;
+  align-items: center;
+  gap: var(--space-24);
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .nav-menu {
+    display: flex;
+  }
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-neutral-2);
+  padding: var(--space-8) 0;
+  position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--color-text-light);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: var(--radius-full);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+/* Animated Soundwave Equalizer Bars & DJ Audio Player */
+.btn-audio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.btn-audio:hover {
+  background: var(--color-accent);
+  color: #FFFFFF;
+  box-shadow: var(--glow-purple);
+}
+
+.btn-audio:hover .sound-bars span {
+  background-color: #FFFFFF;
+}
+
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.sound-bars span {
+  display: inline-block;
+  width: 2.5px;
+  height: 4px;
+  background-color: var(--color-accent);
+  border-radius: 1px;
+  transition: height 0.2s ease, background-color 0.2s ease;
+}
+
+.sound-bars.playing span {
+  animation: bounceBars 0.5s ease-in-out infinite alternate;
+}
+
+.sound-bars.playing span:nth-child(1) { animation-delay: 0.05s; }
+.sound-bars.playing span:nth-child(2) { animation-delay: 0.2s; }
+.sound-bars.playing span:nth-child(3) { animation-delay: 0.35s; }
+.sound-bars.playing span:nth-child(4) { animation-delay: 0.15s; }
+
+@keyframes bounceBars {
+  0% { height: 3px; }
+  100% { height: 14px; }
+}
+
+.mobile-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: var(--color-neutral-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .mobile-toggle {
+    display: none;
+  }
+}
+
+.mobile-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--color-text-light);
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+}
+
+/* Mobile Drawer (Hidden by default, displayed flex on .active) */
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(11, 11, 15, 0.98);
+  backdrop-filter: blur(20px);
+  padding: var(--space-24);
+  z-index: 99;
+  flex-direction: column;
+  gap: var(--space-24);
+  overflow-y: auto;
+}
+
+.mobile-drawer.active {
+  display: flex;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.mobile-nav-link {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-light);
+  display: block;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-nav-link:hover, .mobile-nav-link.active {
+  color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   9. Component & Card Styles
+   -------------------------------------------------------------------------- */
+.badge-18 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-neutral-1);
+  border: 1px solid var(--color-border);
+  color: var(--color-neutral-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-24);
+}
+
+@media (min-width: 768px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-24);
+}
+
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  background: var(--color-neutral-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.card-img-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: #0B0B0F;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.card:hover .card-img {
+  transform: scale(1.05);
+}
+
+.card-body {
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 20px;
+  margin-bottom: var(--space-8);
+}
+
+.card-meta {
+  font-size: 13px;
+  color: var(--color-neutral-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+  font-weight: 500;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--color-neutral-2);
+  margin-bottom: var(--space-24);
+  flex-grow: 1;
+}
+
+.card-footer {
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Sticky Mobile Bottom Bar */
+.mobile-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(11, 11, 15, 0.96);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8) var(--space-16);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  z-index: 90;
+}
+
+@media (min-width: 768px) {
+  .mobile-bottom-bar {
+    display: none;
+  }
+}
+
+.mobile-bottom-bar .btn {
+  flex: 1;
+  padding: 10px var(--space-8);
+  font-size: 13px;
+  min-height: 40px;
+}
+
+/* Site Footer */
+.site-footer {
+  background: #08080B;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-64);
+  padding-bottom: var(--space-80);
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-bottom: var(--space-48);
+  }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-32);
+  margin-bottom: var(--space-48);
+}
+
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  }
+}
+
+.footer-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-light);
+  margin-bottom: var(--space-16);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.footer-link {
+  font-size: 14px;
+  color: var(--color-neutral-2);
+}
+
+.footer-link:hover {
+  color: var(--color-accent);
+}
+
+.footer-bottom {
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  align-items: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-neutral-2);
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   To Night Homepage Styles
+   ========================================================================== */
+
+/* 1. Hero Section */
+.hero {
+  position: relative;
+  padding-top: var(--space-64);
+  padding-bottom: var(--space-80);
+  text-align: center;
+  background: radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.22) 0%, rgba(11, 11, 15, 0.96) 75%),
+              linear-gradient(180deg, #0B0B0F 0%, rgba(24, 24, 31, 0.7) 100%);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: var(--space-96);
+    padding-bottom: var(--space-96);
+  }
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  margin: var(--space-16) auto var(--space-32);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .hero-buttons {
+    flex-direction: row;
+    gap: var(--space-16);
+  }
+}
+
+/* 2. About To Night Brand Highlights */
+.about-box {
+  background: var(--color-neutral-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-32) var(--space-24);
+}
+
+@media (min-width: 768px) {
+  .about-box {
+    padding: var(--space-48);
+  }
+}
+
+.about-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+  margin-top: var(--space-32);
+}
+
+@media (min-width: 768px) {
+  .about-features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.about-feature-item {
+  background: #0B0B0F;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-16);
+}
+
+/* 3. Bikini Party Dedicated Feature */
+.bikini-party-hero {
+  background: radial-gradient(circle at 50% 20%, rgba(168, 85, 247, 0.28) 0%, rgba(11, 11, 15, 0.98) 70%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-32) var(--space-24);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .bikini-party-hero {
+    padding: var(--space-48);
+  }
+}
+
+.bikini-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+  background: #0B0B0F;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-24);
+  margin: var(--space-32) 0;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .bikini-info-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 4. Photo Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-24);
+  }
+}
+
+.gallery-item {
+  position: relative;
+  height: 240px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .gallery-item {
+    height: 280px;
+  }
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.08);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(11, 11, 15, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-16);
+}
+
+/* 5. VIP Experience Feature List */
+.vip-feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-bottom: var(--space-32);
+}
+
+.vip-feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 14px;
+  color: var(--color-text-light);
+}
+
+.vip-feature-item::before {
+  content: '✓';
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* 6. Contact & Hours Box */
+.contact-highlight-box {
+  background: var(--color-neutral-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-32) var(--space-24);
+}
+
+@media (min-width: 768px) {
+  .contact-highlight-box {
+    padding: var(--space-48);
+  }
+}
