@@ -159,8 +159,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isPlayingAudio) return;
     isPlayingAudio = true;
 
-    navAudioLabel.textContent = 'PAUSE DJ BEAT';
-    navSoundBars.classList.add('playing-bars');
+    if (navAudioLabel) navAudioLabel.textContent = 'PAUSE DJ BEAT';
+    if (navSoundBars) navSoundBars.classList.add('playing-bars');
+
+    // Update all mobile sound bars and labels
+    document.querySelectorAll('.mobile-sound-bars').forEach(el => el.classList.add('playing-bars'));
+    const mobileBottomLabel = document.getElementById('mobile-bottom-audio-label');
+    if (mobileBottomLabel) mobileBottomLabel.textContent = 'PAUSE';
+    const mobileDrawerLabel = document.getElementById('mobile-drawer-audio-label');
+    if (mobileDrawerLabel) mobileDrawerLabel.textContent = 'Pause Beats';
+
     if (heroSoundtrackPlay) {
       heroSoundtrackPlay.innerHTML = '<i data-lucide="pause" class="w-4 h-4 text-brand-neonPink"></i><span>Pause Live DJ Mix</span>';
       if (window.lucide) lucide.createIcons();
@@ -193,30 +201,59 @@ document.addEventListener('DOMContentLoaded', () => {
   function stopAudioBeat() {
     isPlayingAudio = false;
     if (synthInterval) clearInterval(synthInterval);
-    navAudioLabel.textContent = 'LIVE DJ BEAT';
-    navSoundBars.classList.remove('playing-bars');
+    if (navAudioLabel) navAudioLabel.textContent = 'LIVE DJ BEAT';
+    if (navSoundBars) navSoundBars.classList.remove('playing-bars');
+
+    // Update all mobile sound bars and labels
+    document.querySelectorAll('.mobile-sound-bars').forEach(el => el.classList.remove('playing-bars'));
+    const mobileBottomLabel = document.getElementById('mobile-bottom-audio-label');
+    if (mobileBottomLabel) mobileBottomLabel.textContent = 'BEATS';
+    const mobileDrawerLabel = document.getElementById('mobile-drawer-audio-label');
+    if (mobileDrawerLabel) mobileDrawerLabel.textContent = 'Play Beats';
+
     if (heroSoundtrackPlay) {
       heroSoundtrackPlay.innerHTML = '<i data-lucide="play" class="w-4 h-4 text-brand-neonCyan"></i><span>Listen to DJ Live Mix</span>';
       if (window.lucide) lucide.createIcons();
     }
   }
 
-  navAudioBtn.addEventListener('click', () => {
+  let lastAudioToggleTime = 0;
+  function toggleAudioBeat(e) {
+    const now = Date.now();
+    if (now - lastAudioToggleTime < 350) return;
+    lastAudioToggleTime = now;
+    initAudioContext();
     if (isPlayingAudio) {
       stopAudioBeat();
     } else {
       startAudioBeat();
     }
+  }
+
+  if (navAudioBtn) {
+    navAudioBtn.addEventListener('click', toggleAudioBeat);
+    navAudioBtn.addEventListener('touchend', toggleAudioBeat);
+  }
+
+  const mobileBottomAudioBtn = document.getElementById('mobile-bottom-audio-btn');
+  if (mobileBottomAudioBtn) {
+    mobileBottomAudioBtn.addEventListener('click', toggleAudioBeat);
+    mobileBottomAudioBtn.addEventListener('touchend', toggleAudioBeat);
+  }
+
+  const mobileDrawerAudioBtn = document.getElementById('mobile-drawer-audio-btn');
+  if (mobileDrawerAudioBtn) {
+    mobileDrawerAudioBtn.addEventListener('click', toggleAudioBeat);
+    mobileDrawerAudioBtn.addEventListener('touchend', toggleAudioBeat);
+  }
+
+  document.querySelectorAll('.btn-dj-audio').forEach(btn => {
+    btn.addEventListener('click', toggleAudioBeat);
+    btn.addEventListener('touchend', toggleAudioBeat);
   });
 
   if (heroSoundtrackPlay) {
-    heroSoundtrackPlay.addEventListener('click', () => {
-      if (isPlayingAudio) {
-        stopAudioBeat();
-      } else {
-        startAudioBeat();
-      }
-    });
+    heroSoundtrackPlay.addEventListener('click', toggleAudioBeat);
   }
 
   // =========================================================================
