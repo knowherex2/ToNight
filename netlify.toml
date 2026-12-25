@@ -1,0 +1,3 @@
+# Plain HTML/CSS/JS site: there is no build step, so no build command is set.
+[build]
+  publish = "To Night"
